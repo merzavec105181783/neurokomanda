@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Нейрокоманда: ребёнок командует нейросетью, а не списывает у неё</title>
+  <meta name="description" content="Онлайн-курс для детей 9–12 лет. За 3 недели ребёнок сам создаёт трёх ИИ-помощников и учится ловить нейросеть на ошибках. Группа до 6 детей, ведёт автор лично.">
+  <meta name="theme-color" content="#a9d6fb">
+  <meta property="og:title" content="Нейрокоманда: ребёнок командует нейросетью, а не списывает у неё">
+  <meta property="og:description" content="Курс для детей 9–12 лет: три своих ИИ-помощника за 3 недели и привычка проверять нейросеть.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+
+<!-- Новогодние картинки: шапка и ёлка. Рисуются один раз, используются в нескольких местах. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="santaHat" viewBox="0 0 66 54">
+    <path d="M8 42C10 22 24 7 38 7c10 0 17 8 19 21-5-4-10-6-14-5 4 7 5 14 5 19z" fill="#e8372c" stroke="#17130e" stroke-width="2.500" stroke-linejoin="round"/>
+    <rect x="3" y="38" width="50" height="13" rx="6.500" fill="#fff" stroke="#17130e" stroke-width="2.500"/>
+    <circle cx="57" cy="29" r="6.500" fill="#fff" stroke="#17130e" stroke-width="2.500"/>
+  </symbol>
+  <symbol id="xmasTree" viewBox="0 0 150 176">
+    <rect x="58" y="140" width="16" height="20" fill="#8a5a2b" stroke="#17130e" stroke-width="3"/>
+    <path d="M66 74l50 68H16z" fill="#1c8a63" stroke="#17130e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M66 44l40 62H26z" fill="#1c8a63" stroke="#17130e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M66 18l29 52H37z" fill="#1c8a63" stroke="#17130e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M52 46c6 5 20 6 30 0M40 84c12 8 38 9 54 0M30 122c18 10 54 11 74 0" fill="none" stroke="#ffd23f" stroke-width="2.500" stroke-linecap="round"/>
+    <path d="M44 64l-5 6h12zM88 64l5 6H81zM33 100l-5 6h13zM99 100l5 6H91zM24 136l-6 6h14zM108 136l6 6h-14z" fill="#fff"/>
+    <circle class="tw" cx="58" cy="52" r="4.500" fill="#ff5a1f" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw tw2" cx="76" cy="60" r="4" fill="#fff" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw tw3" cx="50" cy="90" r="5" fill="#ffd23f" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw" cx="72" cy="94" r="4.500" fill="#e8372c" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw tw2" cx="88" cy="88" r="4" fill="#fff" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw tw3" cx="42" cy="128" r="5" fill="#ff5a1f" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw" cx="64" cy="132" r="5" fill="#fff" stroke="#17130e" stroke-width="1.500"/>
+    <circle class="tw tw2" cx="88" cy="128" r="5" fill="#ffd23f" stroke="#17130e" stroke-width="1.500"/>
+    <path class="tw tw3" d="M66 3l2.650 7.360 7.810.240-6.180 4.790 2.190 7.510L66 18.500l-6.470 4.400 2.190-7.510-6.180-4.790 7.810-.240z" fill="#ffd23f" stroke="#17130e" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="98" y="142" width="26" height="20" rx="3" fill="#e8372c" stroke="#17130e" stroke-width="2.500"/>
+    <path d="M111 142v20M98 151h26M111 142c-8-9-12 0 0 0zm0 0c8-9 12 0 0 0z" fill="#ffd23f" stroke="#17130e" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="22" y="148" width="20" height="14" rx="3" fill="#ffd23f" stroke="#17130e" stroke-width="2.500"/>
+    <path d="M32 148v14" stroke="#17130e" stroke-width="2"/>
+    <path d="M4 164c18-7 34 3 52-2s40 5 60-1 22 1 30 3v12H4z" fill="#fff"/>
+  </symbol>
+</svg>
+
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ ШАПКА ============ -->
+<header class="header" id="header">
+  <div class="container header__row">
+    <a class="brand" href="#top" aria-label="Нейрокоманда, проект образовательного центра «Перезагрузка»">
+      <span class="brand__logo"><img src="img/logo.png" alt="" width="38" height="38"><svg class="hat" aria-hidden="true"><use href="#santaHat"/></svg></span>
+      <span class="brand__text"><b>Нейрокоманда</b>проект центра «Перезагрузка»</span>
+    </a>
+    <nav class="header__nav" aria-label="Разделы">
+      <a href="#try">Попробовать</a>
+      <a href="#program">Программа</a>
+      <a href="#author">Кто ведёт</a>
+      <a href="#price">Цена</a>
+    </nav>
+    <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Выключить снег" title="Снег">❄</button>
+    <a class="btn btn--small" href="#signup" data-goal="cta_header">Занять место</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
+<section class="hero" data-section="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="pill"><span class="pill__dot"></span>Онлайн-курс для детей 9–12 лет<span data-start-wrap> · старт <span data-start-date>10 декабря</span></span></p>
+      <h1>Ребёнок будет <mark>командовать</mark> нейросетью, а&nbsp;не&nbsp;списывать у&nbsp;неё</h1>
+      <p class="hero__sub">За 3 недели он сам создаст трёх ИИ-помощников и научится ловить нейросеть на ошибках. Подарок на Новый год, который к лету не окажется в коробке.</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--big" href="#signup" id="heroCta" data-goal="cta_hero">Занять место в группе</a>
+        <a class="btn btn--ghost btn--big" href="#catch">Проверить на себе · 30 секунд ↓</a>
+      </div>
+      <p class="hero__price"><b data-price-first>100 $</b> <s class="old-price" data-price-regular>200 $</s> за весь курс. Заявка — ещё не оплата: сначала ответим на ваши вопросы.</p>
+    </div>
+
+    <!-- Живой чат: что ребёнок делает на занятии -->
+    <div class="hero__demo">
+      <p class="scribble scribble--hero">инструкцию ребёнок пишет сам
+        <svg viewBox="0 0 60 50" width="48" height="40" aria-hidden="true"><path d="M6 6c20 2 38 12 44 34M50 40l-11-5M50 40l3-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </p>
+      <svg class="hat hat--chat" aria-hidden="true"><use href="#santaHat"/></svg>
+      <svg class="tree tree--hero" aria-hidden="true"><use href="#xmasTree"/></svg>
+      <div class="chat" id="heroChat" aria-label="Пример: как ребёнок создаёт помощника">
+        <div class="chat__bar">
+          <span class="chat__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="chat__title">Пример с занятия: «Репетитор по дробям»</span>
+          <div class="bubble-slot" data-bubble="hero"></div>
+        </div>
+        <div class="chat__body">
+          <div class="msg msg--rule" data-step>
+            <span class="msg__who">Инструкция от ученика</span>
+            <p data-type>Ты мой репетитор по дробям. Объясняй на примерах из Майнкрафта. Не говори готовый ответ, а задавай наводящие вопросы.</p>
+          </div>
+          <div class="msg msg--bot" data-step>
+            <span class="msg__who">Помощник</span>
+            <p>Принято! У тебя блок алмазов, и ты делишь его поровну с другом. Какая часть блока достанется каждому?</p>
+          </div>
+          <div class="msg msg--kid" data-step>
+            <span class="msg__who">Ученик</span>
+            <p>половина?</p>
+          </div>
+          <div class="msg msg--bot" data-step>
+            <span class="msg__who">Помощник</span>
+            <p>Точно, это 1/2. А если друзей станет трое и ты тоже в доле?</p>
+          </div>
+        </div>
+        <div class="chat__foot">
+          <span>Не готовый чат-бот, а помощник, которого ребёнок настроил под себя</span>
+          <button class="chat__replay" id="chatReplay" type="button" aria-label="Показать пример ещё раз">↻</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero__extras">
+      <ul class="hero__facts">
+        <li class="is-key">не понравится первое занятие — вернём всю сумму</li>
+        <li>8 живых занятий по 60 минут</li>
+        <li>группа до 6 детей</li>
+        <li>без программирования</li>
+      </ul>
+      <a class="hero__trust" href="#author">
+        <span class="hero__ava"><img data-author-photo alt="" width="44" height="44" hidden><i data-author-mono aria-hidden="true">Л</i></span>
+        <span>Все занятия ведёт лично <b data-author-name>Лилия</b>. 9&nbsp;лет руководит онлайн-центром «Перезагрузка».</span>
+      </a>
+
+      <div class="countdown" id="countdown" hidden>
+        <p class="countdown__title" id="countdownTitle">До старта первой группы</p>
+        <div class="countdown__row" role="timer" aria-live="off">
+          <div class="cd"><b id="cdD">0</b><span id="cdDl">дней</span></div>
+          <div class="cd"><b id="cdH">0</b><span id="cdHl">часов</span></div>
+          <div class="cd"><b id="cdM">0</b><span id="cdMl">минут</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Бегущая строка -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>командует, а не списывает</span><i>✦</i><span>проверяет, а не верит на слово</span><i>✦</i><span>создаёт, а не листает</span><i>✦</i><span>говорит ясно, а не «ну это, как его»</span><i>✦</i>
+    <span>командует, а не списывает</span><i>✦</i><span>проверяет, а не верит на слово</span><i>✦</i><span>создаёт, а не листает</span><i>✦</i><span>говорит ясно, а не «ну это, как его»</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ 2. СТРАХИ РОДИТЕЛЯ ============ -->
+<section class="section" data-section="fears" id="fears">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Честно о страхах</p>
+        <h2>«Нейросети? Да он же совсем перестанет думать»</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="compare"></div>
+    </div>
+    <p class="lead">Мы боимся того же. Поэтому курс устроен наоборот: нейросеть здесь не отвечает за ребёнка, а работает по его правилам.</p>
+
+    <div class="fears">
+      <article class="fear reveal">
+        <p class="fear__q">«Будет списывать домашку»</p>
+        <h3>Списывать тут нечего</h3>
+        <p>Ребёнок сам создаёт репетитора, который объясняет трудную тему понятным ему языком. А на каждом занятии есть задача без правильного ответа, её у нейросети не спишешь.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Ещё один час у экрана»</p>
+        <h3>Час, когда он создаёт, а не листает</h3>
+        <p>Это живое занятие с педагогом в группе до 6 детей. Каждый придумывает, собирает и показывает остальным, что у него получилось.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Нейросеть наврёт, а он поверит»</p>
+        <h3>Целое занятие дети ловят её на ошибках</h3>
+        <p>После этого «так сказал ИИ» перестаёт быть доводом. Ребёнок привыкает проверять уверенный ответ, а не принимать его на веру.</p>
+      </article>
+    </div>
+    <a class="next" href="#catch">Проверьте себя: найдёте ошибку нейросети за 30 секунд? <span>↓</span></a>
+  </div>
+</section>
+
+<!-- ============ 3. ИГРА: ПОЙМАЙ ОШИБКУ ============ -->
+<section class="section section--fir" data-section="catch" id="catch">
+  <div class="container">
+    <div class="catch">
+      <div class="catch__intro">
+        <p class="eyebrow"><b></b> Третье занятие за 30 секунд</p>
+        <h2>Поймайте нейросеть на&nbsp;ошибке</h2>
+        <p class="lead">Ученик попросил помощника объяснить сложение дробей. В одном из трёх сообщений нейросеть ошиблась, причём уверенным тоном. Нажмите на него.</p>
+        <p class="scribble scribble--light">дети находят за минуту ;)</p>
+      </div>
+      <div class="catch__game" id="catchGame">
+        <button class="catch__msg" type="button" data-ok="1">
+          <span class="msg__who">Помощник</span>
+          Чтобы сложить дроби с разными знаменателями, их сначала приводят к общему знаменателю.
+        </button>
+        <button class="catch__msg" type="button" data-bad="1">
+          <span class="msg__who">Помощник</span>
+          Значит, 1/2 + 1/3 = 2/5: складываем верх с верхом, а низ с низом.
+        </button>
+        <button class="catch__msg" type="button" data-ok="1">
+          <span class="msg__who">Помощник</span>
+          Проверим на пицце: половина пиццы и ещё треть вместе больше половины.
+        </button>
+        <div class="catch__result" id="catchResult" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. КОНСТРУКТОР ПОМОЩНИКА ============ -->
+<section class="section" data-section="try" id="try">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Попробуйте сами</p>
+        <h2>Соберите помощника за 10 секунд</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="works"></div>
+    </div>
+    <p class="lead">На курсе ребёнок пишет инструкцию своими словами. Здесь упрощённая версия: выберите, кто нужен и какой у него характер.</p>
+
+    <div class="builder" id="builder">
+      <div class="builder__controls">
+        <p class="builder__label">Кто вам нужен?</p>
+        <div class="chips" data-group="role" role="group" aria-label="Кто нужен">
+          <button type="button" class="chip is-on" data-v="tutor">Репетитор</button>
+          <button type="button" class="chip" data-v="arguer">Спорщик</button>
+          <button type="button" class="chip" data-v="gm">Мастер игры</button>
+          <button type="button" class="chip" data-v="coach">Тренер выступлений</button>
+        </div>
+        <p class="builder__label">Какой у него характер?</p>
+        <div class="chips" data-group="tone" role="group" aria-label="Характер">
+          <button type="button" class="chip is-on" data-v="calm">Спокойный</button>
+          <button type="button" class="chip" data-v="fun">Весёлый</button>
+          <button type="button" class="chip" data-v="pirate">Пират</button>
+        </div>
+        <p class="builder__note">Это демонстрация с заготовленными ответами. На занятиях дети работают с настоящей нейросетью и придумывают помощников, которых здесь нет.</p>
+        <a class="btn btn--primary builder__cta" href="#signup" data-goal="cta_builder">Пусть ребёнок соберёт своего</a>
+      </div>
+      <div class="builder__out">
+        <div class="msg msg--rule">
+          <span class="msg__who">Инструкция</span>
+          <p id="builderRule"></p>
+        </div>
+        <div class="msg msg--bot" id="builderBot">
+          <span class="msg__who">Помощник отвечает</span>
+          <p id="builderReply"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. ТРИ ПОМОЩНИКА ============ -->
+<section class="section section--tint" data-section="helpers" id="helpers">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Результат курса</p>
+        <h2>К Новому году у ребёнка будет три своих помощника</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="helpers"></div>
+    </div>
+    <p class="lead">Каждого он придумал, собрал и проверил сам. А третьего сделает в подарок вам.</p>
+
+    <div class="helpers">
+      <article class="helper reveal">
+        <span class="helper__n">1</span>
+        <p class="helper__for">для учёбы</p>
+        <h3>Личный репетитор</h3>
+        <p>Объясняет трудную школьную тему так, как удобно именно этому ребёнку. Тему он выбирает сам.</p>
+      </article>
+      <article class="helper reveal">
+        <span class="helper__n">2</span>
+        <p class="helper__for">для себя</p>
+        <h3>Помощник на свой выбор</h3>
+        <p>Ребёнок решает, кто ему нужен, и придумывает характер и правила: спорщик, мастер игры, соавтор комиксов, тренер выступлений.</p>
+      </article>
+      <article class="helper helper--gift reveal">
+        <span class="helper__n">3</span>
+        <p class="helper__for">для близкого</p>
+        <h3>Помощник в подарок</h3>
+        <p>Ребёнок расспрашивает маму, папу, брата или сестру, что им нужно, и делает помощника под их задачу.</p>
+        <p class="scribble">подарок под ёлку от ребёнка</p>
+      </article>
+    </div>
+
+    <div class="cta-band reveal">
+      <p class="cta-band__text"><b>Первый помощник заработает уже на первом занятии</b><span data-urgency></span></p>
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_band">Занять место в группе</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ЧТО ПОЛУЧАЕТ РОДИТЕЛЬ ============ -->
+<section class="section" data-section="parent" id="parent">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Для родителя</p>
+        <h2>Вы не гадаете, «что они там делают»</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="parent"></div>
+    </div>
+
+    <div class="parent">
+      <div class="parent__text">
+        <div class="pcard reveal">
+          <h3>Две личные записки педагога</h3>
+          <p>За ребёнком наблюдает живой педагог, а не программа. После 4-го и 8-го занятия вы получаете записку о том, как ваш ребёнок думает и общается.</p>
+        </div>
+        <div class="pcard reveal">
+          <h3>Семейный показ</h3>
+          <p>На последнем занятии ребёнок сам защищает свои работы перед родителями. Вы видите результат своими глазами, а не в отчёте.</p>
+        </div>
+      </div>
+      <figure class="letter reveal">
+        <figcaption>образец записки</figcaption>
+        <p>Сегодня Ваш ребёнок первым заметил, что репетитор ошибся в примере, и не постеснялся возразить.</p>
+        <p>Замечания напарника сначала принял в штыки, но потом сам переписал инструкцию. Это важный шаг.</p>
+        <p>Попросите его дома объяснить вам тему: теперь он умеет.</p>
+        <p class="letter__sign" data-author-first>Лилия</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ОБ АВТОРЕ ============ -->
+<section class="section section--tint" data-section="author" id="author">
+  <div class="container">
+    <div class="author reveal">
+      <div class="author__pic">
+        <img class="author__photo" id="authorPhoto" alt="Автор курса" width="480" height="480" loading="lazy" hidden>
+        <span class="author__mono" id="authorMono" aria-hidden="true">Л</span>
+        <svg class="hat hat--author" aria-hidden="true"><use href="#santaHat"/></svg>
+        <div class="bubble-slot" data-bubble="author"></div>
+      </div>
+      <div>
+        <p class="eyebrow"><b></b> Кто ведёт занятия</p>
+        <h2 data-author-name>Лилия</h2>
+        <p class="author__note" id="authorNote" hidden></p>
+        <ul class="author__lines">
+          <li><b>Ведёт все занятия лично.</b> Ребёнка не передают «методистам» и «кураторам».</li>
+          <li><b>9 лет</b> руководит онлайн-центром подготовки к экзаменам.</li>
+          <li>Исследует, как ИИ помогает развивать мышление школьников.</li>
+        </ul>
+        <p class="author__more" id="centerLine" hidden><a id="centerLink" href="#" target="_blank" rel="noopener">Сайт центра «Перезагрузка» ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. ОТЗЫВЫ (скрыт, пока в config пусто) ============ -->
+<section class="section" data-section="reviews" id="reviews" hidden>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Отзывы</p>
+        <h2>Что говорят родители</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="reviews"></div>
+    </div>
+    <div class="reviews" id="reviewsList"></div>
+  </div>
+</section>
+
+<!-- ============ 9. ПРОГРАММА ============ -->
+<section class="section section--tint" data-section="program" id="program">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Программа</p>
+        <h2>Восемь занятий: от первого помощника до семейного показа</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="program"></div>
+    </div>
+    <p class="lead">3 занятия в неделю по 60 минут. Домашние задания только по желанию.</p>
+    <p class="lead lead--note" id="programNote" hidden>Точные дни и время пришлём при записи. В заявке можно отметить, когда вашей семье удобнее.</p>
+
+    <p class="path__hint">Нажмите на занятие, чтобы прочитать подробнее.</p>
+    <ol class="path" id="programList">
+      <li class="step reveal">
+        <span class="step__n">1</span>
+        <span class="step__date" data-lesson="1"></span>
+        <h3>Первый помощник за 20 минут</h3>
+        <p>Знакомимся и сразу пробуем. К концу занятия у каждого работает первый простой помощник.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">2</span>
+        <span class="step__date" data-lesson="2"></span>
+        <h3>Репетитор: создаём</h3>
+        <p>Ребёнок выбирает трудную школьную тему и объясняет помощнику, как именно ему нужно помогать.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">3</span>
+        <span class="step__date" data-lesson="3"></span>
+        <h3>Репетитор: ловим ошибки нейросети</h3>
+        <p>Ищем места, где нейросеть ошибается. Учимся не принимать ответ на веру.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">4</span>
+        <span class="step__date" data-lesson="4"></span>
+        <h3>Репетитор: проверка напарником</h3>
+        <p>Дети проверяют репетиторов друг друга и дают замечания.</p>
+        <span class="step__badge">✉ вам приходит первая записка педагога</span>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">5</span>
+        <span class="step__date" data-lesson="5"></span>
+        <h3>Свой помощник: придумываем</h3>
+        <p>Ребёнок сам решает, кто ему нужен: спорщик, мастер игры, соавтор комиксов или кто-то ещё.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">6</span>
+        <span class="step__date" data-lesson="6"></span>
+        <h3>Свой помощник: доводим до ума</h3>
+        <p>Испытываем помощника в деле и исправляем слабые места.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">7</span>
+        <span class="step__date" data-lesson="7"></span>
+        <h3>Помощник на заказ для близкого</h3>
+        <p>Ребёнок расспрашивает маму, папу, брата или сестру и делает помощника под их задачу.</p>
+      </li>
+      <li class="step step--final reveal">
+        <span class="step__n">8</span>
+        <span class="step__date" data-lesson="8"></span>
+        <h3>Семейный показ</h3>
+        <p>Ребёнок сам защищает свои работы перед родителями. Показ проходит перед Новым годом.</p>
+        <span class="step__badge">✉ вторая записка педагога</span>
+      </li>
+    </ol>
+
+    <div class="cta-band reveal">
+      <p class="cta-band__text"><b>Не понравится первое занятие — вернём всю сумму</b><span data-urgency></span></p>
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_band">Занять место в группе</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. ФОРМАТ ============ -->
+<section class="section" data-section="format" id="format">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Формат</p>
+        <h2>Как проходят занятия и что нужно от семьи</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="format"></div>
+    </div>
+
+    <div class="nums reveal">
+      <div><b>3</b><span>недели</span></div>
+      <div><b>8</b><span>живых онлайн-занятий</span></div>
+      <div><b>60</b><span>минут каждое</span></div>
+      <div><b>6</b><span>детей в группе, не больше</span></div>
+    </div>
+
+    <div class="two-col">
+      <div class="pcard reveal">
+        <h3>На занятиях</h3>
+        <ul class="ticks">
+          <li>3 занятия в неделю</li>
+          <li>Все занятия ведёт автор лично</li>
+          <li>Домашние задания только по желанию</li>
+        </ul>
+        <p class="pcard__note" id="scheduleLine" hidden></p>
+      </div>
+      <div class="pcard reveal">
+        <h3>Что нужно от семьи</h3>
+        <ul class="ticks">
+          <li>Компьютер или планшет</li>
+          <li>Доступ к нейросети Gemini с аккаунта родителя. Хватит бесплатной версии, ничего покупать не нужно</li>
+        </ul>
+        <p class="pcard__note"><b>Не уверены, откроется ли у вас Gemini?</b> Это не ваша забота. <a href="#signup">Напишите нам до старта</a>, проверим доступ и разберёмся лично.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. ЧТО БУДЕТ С ПОДАРКОМ К ЛЕТУ (из config.gifts) ============ -->
+<section class="section section--tint" data-section="options" id="gifts" hidden>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Новый год близко</p>
+        <h2>Что будет с подарком к&nbsp;лету?</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="options"></div>
+    </div>
+    <p class="lead">Мы не против приставок и самокатов. Просто у навыка другой срок годности.</p>
+
+    <div class="gtable reveal" id="giftsTable" role="table" aria-label="Что происходит с подарками">
+      <div class="gtable__head" role="row">
+        <span role="columnheader">Подарок</span><span role="columnheader">В январе</span><span role="columnheader">К июню</span>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skill reveal">
+        <span class="skill__n">→</span>
+        <h3>Думать и проверять</h3>
+        <p>На каждом занятии есть задача без правильного ответа. Дети учатся рассуждать и проверять нейросеть.</p>
+      </div>
+      <div class="skill reveal">
+        <span class="skill__n">→</span>
+        <h3>Ясно формулировать мысль</h3>
+        <p>Помощник делает ровно то, что ему объяснили. Приходится говорить точно и понятно.</p>
+      </div>
+      <div class="skill reveal">
+        <span class="skill__n">→</span>
+        <h3>Давать и принимать замечания</h3>
+        <p>Дети проверяют работы друг друга: говорят по делу и спокойно слышат замечания к своей работе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. ЦЕНА ============ -->
+<section class="section section--fir" data-section="price" id="price">
+  <div class="container">
+    <div class="price">
+      <div class="price__intro">
+        <p class="eyebrow"><b></b> Стоимость</p>
+        <h2>Первый набор: вдвое дешевле обычной цены</h2>
+        <p class="lead">Курс новый, а центр нет: «Перезагрузка» 9 лет учит школьников онлайн. Со второй группы цена станет обычной. Взамен просим об одном: честно рассказать после курса, что понравилось, а что нет.</p>
+        <div class="bubble-slot" data-bubble="price"></div>
+        <div class="guarantee">
+          <span class="guarantee__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.600-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <p><b>Риск на нас.</b> Если после первого занятия ребёнку не понравится, возвращаем всю сумму.</p>
+        </div>
+        <svg class="tree tree--price" aria-hidden="true"><use href="#xmasTree"/></svg>
+      </div>
+
+      <div class="price-card reveal">
+        <p class="price-card__price">
+          <span data-price-first>100 $</span>
+          <s class="old-price" data-price-regular>200 $</s>
+        </p>
+        <p class="price-card__rub" data-price-rub hidden></p>
+        <p class="price-card__per" id="perLesson" hidden></p>
+        <p class="price-card__deadline" id="deadlineLine" hidden></p>
+
+        <ul class="ticks">
+          <li>8 живых занятий по 60 минут</li>
+          <li>Группа до 6 детей, ведёт автор</li>
+          <li>Три своих ИИ-помощника</li>
+          <li>Две личные записки педагога</li>
+          <li>Семейный показ перед Новым годом</li>
+        </ul>
+
+        <div class="seats" id="seats" hidden>
+          <div class="seats__dots" id="seatsDots" aria-hidden="true"></div>
+          <p class="seats__text" id="seatsText"></p>
+        </div>
+
+        <p class="price-card__start" data-urgency="date"></p>
+
+        <div class="pay" id="payButtons"></div>
+        <a class="btn btn--primary btn--big" href="#signup" id="priceCta" data-goal="cta_price">Занять место в группе</a>
+        <p class="price-card__hint">Заявка — не оплата. Сначала ответим на вопросы и расскажем про расписание.</p>
+        <button class="share" type="button" data-share data-goal="share">Хочу посоветоваться: переслать папе или себе</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. ЧАСТЫЕ ВОПРОСЫ ============ -->
+<section class="section" data-section="faq" id="faq" hidden>
+  <div class="container container--narrow">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Вопросы</p>
+        <h2>Что ещё спрашивают родители</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="faq"></div>
+    </div>
+    <div class="faq" id="faqList"></div>
+    <a class="next" href="#signup">Не нашли свой вопрос? Задайте его в заявке, ответим лично <span>↓</span></a>
+  </div>
+</section>
+
+<!-- ============ 14. ЗАЯВКА И КОНТАКТЫ ============ -->
+<section class="section section--tint" data-section="signup" id="signup">
+  <div class="container container--narrow">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Заявка</p>
+        <h2>Занять место в первой группе</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="signup"></div>
+    </div>
+    <p class="lead">Оставьте контакт, и мы ответим лично: расскажем про расписание и ответим на вопросы. Это не оплата и ни к чему не обязывает.</p>
+
+    <ul class="assure">
+      <li>Заявка — не оплата</li>
+      <li>Не понравится первое занятие — вернём всю сумму</li>
+      <li data-urgency></li>
+    </ul>
+
+    <div class="contacts" id="contacts" hidden>
+      <p class="contacts__title">Быстрее всего — написать нам напрямую:</p>
+      <div class="contacts__buttons">
+        <a class="btn btn--ghost" id="waLink" href="#" target="_blank" rel="noopener" data-goal="contact_whatsapp" hidden>Написать в WhatsApp</a>
+        <a class="btn btn--ghost" id="tgLink" href="#" target="_blank" rel="noopener" data-goal="contact_telegram" hidden>Написать в Telegram</a>
+        <a class="btn btn--ghost" id="maxLink" href="#" target="_blank" rel="noopener" data-goal="contact_max" hidden>Написать в Max</a>
+      </div>
+      <p class="contacts__call">или позвонить: <a class="contacts__phone" id="phoneLink" href="#" hidden></a></p>
+      <p class="contacts__or">или оставьте заявку, напишем вам сами</p>
+    </div>
+
+    <form class="form" id="leadForm" novalidate>
+      <label class="field">
+        <span>Ваше имя</span>
+        <input type="text" name="parent" autocomplete="given-name" required maxlength="80">
+      </label>
+      <label class="field">
+        <span>Телефон или ник в Telegram</span>
+        <input type="text" name="contact" autocomplete="tel" required maxlength="120" placeholder="+7 900 000-00-00 или @ник">
+      </label>
+
+      <fieldset class="fieldset field--wide">
+        <legend>Сколько лет ребёнку?</legend>
+        <div class="picks">
+          <label class="pick"><input type="radio" name="age" value="9"><span>9</span></label>
+          <label class="pick"><input type="radio" name="age" value="10"><span>10</span></label>
+          <label class="pick"><input type="radio" name="age" value="11"><span>11</span></label>
+          <label class="pick"><input type="radio" name="age" value="12"><span>12</span></label>
+          <label class="pick"><input type="radio" name="age" value="другой возраст"><span>другой</span></label>
+        </div>
+      </fieldset>
+
+      <details class="more-q field--wide">
+        <summary>Выбрать удобное время, мессенджер или задать вопрос <em>(необязательно)</em></summary>
+      <fieldset class="fieldset more-q__set">
+        <legend>Когда вашей семье удобнее заниматься? <em>(можно несколько)</em></legend>
+        <div class="picks">
+          <label class="pick"><input type="checkbox" name="time" value="будни днём"><span>Будни днём</span></label>
+          <label class="pick"><input type="checkbox" name="time" value="будни вечером"><span>Будни вечером</span></label>
+          <label class="pick"><input type="checkbox" name="time" value="выходные"><span>Выходные</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset more-q__set">
+        <legend>Где вам удобнее получить ответ?</legend>
+        <div class="picks">
+          <label class="pick"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
+          <label class="pick"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="pick"><input type="radio" name="channel" value="Max"><span>Max</span></label>
+          <label class="pick"><input type="radio" name="channel" value="звонок"><span>Позвоните мне</span></label>
+        </div>
+      </fieldset>
+
+        <label class="field">
+          <span class="visually-hidden">Ваш вопрос</span>
+          <textarea name="question" rows="3" maxlength="600" placeholder="Например: подойдёт ли курс, если ребёнку 8 лет?"></textarea>
+        </label>
+      </details>
+
+      <div class="form__submit field--wide">
+        <button class="btn btn--primary btn--big" type="submit">Занять место в группе</button>
+        <p class="form__hint">Платить сейчас не нужно. Достаточно имени и контакта.</p>
+      </div>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      <p class="form__consent" id="consent"></p>
+    </form>
+
+    <div class="done" id="leadDone" tabindex="-1" hidden></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="footer">
+  <div class="container footer__row">
+    <div class="brand">
+      <img src="img/logo.png" alt="" width="36" height="36" loading="lazy">
+      <span class="brand__text"><b>Нейрокоманда</b>проект образовательного центра «Перезагрузка»</span>
+    </div>
+    <p class="footer__legal" id="legalLine" hidden></p>
+    <p class="footer__links" id="legalLinks" hidden></p>
+  </div>
+</footer>
+
+<!-- Закреплённая кнопка на телефоне -->
+<div class="sticky-cta" id="stickyCta" hidden>
+  <a class="btn btn--primary" href="#signup" data-goal="cta_sticky">Занять место · <span data-price-first>100 $</span></a>
+  <p class="sticky-cta__note">Заявка — не оплата. Первое занятие без риска</p>
+</div>
+
+<!-- Окно видеокружка -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Видео автора" hidden>
+  <div class="vmodal__box">
+    <button class="vmodal__close" id="vmodalClose" type="button" aria-label="Закрыть видео">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+    </button>
+    <video id="vmodalVideo" playsinline controls preload="none"></video>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
