@@ -855,10 +855,6 @@ body.is-typing .snow { opacity: 0; }
 .holo__cube i { overflow: hidden; }
 .holo__cube i video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 
-/* ===== 3D-ёлка ===== */
-.tree3d { display: block; width: 270px; height: 340px; margin: 22px auto 0; }
-@media (min-width: 900px) { .tree3d { width: 340px; height: 428px; margin: 28px 0 0 -10px; } }
-
 /* ===== Подарки: карточки-перевёртыши ===== */
 .swap { display: grid; gap: 16px; margin-top: 28px; grid-template-columns: 1fr; }
 .swap__card { perspective: 1400px; cursor: pointer; border-radius: 22px; -webkit-tap-highlight-color: transparent; }
@@ -899,3 +895,112 @@ body.is-typing .snow { opacity: 0; }
   .swap__pic { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { .swap__inner { transition: none; } }
+
+
+/* ===== Кольца у куба: новогодняя гирлянда и хоровод снежинок ===== */
+html .holo .holo__ring { --r: 125px; border: 2px solid rgba(16, 122, 82, 0.6); box-shadow: none; }
+html .holo .holo__ring--b { --r: 155px; border: 1.5px dashed rgba(96, 170, 245, 0.75); }
+html .holo .holo__ring::before { display: none; }
+.holo__ring b, .holo__ring s { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.holo__ring b {
+  --c: #ffd23f; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 12px 4px var(--c); transform: rotate(calc(var(--i) * 25.714deg)) translateY(calc(var(--r) * -1));
+  animation: bulb 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.37s);
+}
+.holo__ring b::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; transform: rotateX(90deg); }
+.holo__ring b:nth-child(6n + 2) { --c: #ff4d6d; }
+.holo__ring b:nth-child(6n + 3) { --c: #35c9ff; }
+.holo__ring b:nth-child(6n + 4) { --c: #4ade80; }
+.holo__ring b:nth-child(6n + 5) { --c: #ff8a3d; }
+.holo__ring b:nth-child(6n) { --c: #c77dff; }
+@keyframes bulb { 50% { opacity: 0.4; box-shadow: 0 0 3px 0 var(--c); } }
+.holo__ring s {
+  width: 30px; height: 30px; margin: -15px 0 0 -15px; font: 400 28px/30px "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+  text-align: center; text-decoration: none; color: #fff; text-shadow: 0 0 2px #1d5fb8, 0 0 8px #3f8fe0, 0 0 16px #7cc4ff;
+  transform: rotate(calc(var(--i) * 45deg)) translateY(calc(var(--r) * -1));
+}
+.holo__ring s:nth-child(even) { font-size: 20px; }
+@media (min-width: 900px) {
+  html .holo .holo__ring { --r: 200px; }
+  html .holo .holo__ring--b { --r: 250px; }
+  .holo__ring b { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .holo__ring s { font-size: 36px; width: 40px; height: 40px; line-height: 40px; margin: -20px 0 0 -20px; }
+  .holo__ring s:nth-child(even) { font-size: 26px; }
+}
+
+/* ===== Мультяшная ёлка с героями ===== */
+.xscene { display: block; width: 100%; max-width: 440px; height: auto; margin: 14px auto 0; overflow: visible; }
+@media (min-width: 900px) { .xscene { max-width: 560px; margin: 20px 0 0 -24px; } }
+.xs-tree { transform-origin: 240px 430px; animation: xs-sway 3.6s ease-in-out infinite alternate; }
+@keyframes xs-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+.xs-star { animation: xs-star 2.4s ease-in-out infinite alternate; }
+@keyframes xs-star { from { transform: rotate(-12deg) scale(0.94); } to { transform: rotate(12deg) scale(1.08); } }
+.xs-glow { animation: xs-glow 1.8s ease-in-out infinite alternate; }
+@keyframes xs-glow { from { transform: scale(0.8); opacity: 0.7; } to { transform: scale(1.15); opacity: 1; } }
+
+.xs-bun-x { animation: xs-bun-x 5.5s ease-in-out infinite alternate; }
+.xs-bun-y { animation: xs-hop 0.42s cubic-bezier(0.3, 0.6, 0.5, 1) infinite alternate; }
+@keyframes xs-bun-x { from { transform: translateX(-20px); } to { transform: translateX(118px); } }
+@keyframes xs-hop { from { transform: translateY(0); } to { transform: translateY(-38px); } }
+
+.xs-fox-x { animation: xs-fox-x 8s linear infinite; }
+.xs-fox-y { animation: xs-fox-y 8s linear infinite; }
+@keyframes xs-fox-x {
+  0% { transform: translateX(0); } 18% { transform: translateX(62px); } 34%, 62% { transform: translateX(150px); }
+  78% { transform: translateX(62px); } 100% { transform: translateX(0); }
+}
+@keyframes xs-fox-y {
+  0% { transform: translateY(0); } 4.5% { transform: translateY(-14px); } 9% { transform: translateY(0); } 13.5% { transform: translateY(-14px); }
+  18% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  27% { transform: translateY(-222px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  34% { transform: translateY(-160px); } 41% { transform: translateY(-168px); } 48% { transform: translateY(-160px); } 55% { transform: translateY(-168px); }
+  62% { transform: translateY(-160px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  69% { transform: translateY(-222px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  78% { transform: translateY(0); } 89% { transform: translateY(-14px); } 100% { transform: translateY(0); }
+}
+
+.xs-pen-x { animation: xs-pen-x 10s linear infinite; }
+.xs-pen-y { animation: xs-pen-y 10s linear infinite; }
+.xs-wobble { transform-box: fill-box; transform-origin: 50% 90%; animation: xs-wobble 0.4s ease-in-out infinite alternate; }
+@keyframes xs-wobble { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes xs-pen-x {
+  0% { transform: translateX(0); animation-timing-function: steps(9, end); }
+  54%, 68% { transform: translateX(-66px); animation-timing-function: ease-in; }
+  80% { transform: translateX(26px); } 90%, 100% { transform: translateX(0); }
+}
+@keyframes xs-pen-y {
+  0% { transform: translateY(0); animation-timing-function: steps(9, end); }
+  54% { transform: translateY(-292px); } 58% { transform: translateY(-304px); } 62% { transform: translateY(-292px); } 65% { transform: translateY(-304px); }
+  68% { transform: translateY(-292px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  80% { transform: translateY(0); } 84% { transform: translateY(-16px); } 88%, 100% { transform: translateY(0); }
+}
+
+/* ===== «Что развиваем на курсе»: карточки с героями ===== */
+.thesis + .swap { margin-top: 26px; }
+.swap.swap--skills { grid-template-columns: 1fr; }
+@media (min-width: 860px) { .swap.swap--skills { grid-template-columns: repeat(3, 1fr); } }
+.swap__card--skill { --g1: #4f46e5; --g2: #0284c7; }
+.swap__card--s2 { --g1: #0284c7; --g2: #16a34a; }
+.swap__card--s3 { --g1: #ec4899; --g2: #f97316; }
+.swap__card--skill .swap__face--front { display: flex; flex-direction: column; }
+.skill__stage { position: relative; height: 190px; overflow: hidden; background: radial-gradient(circle at 50% 120%, rgba(255, 255, 255, 0.55), transparent 55%), linear-gradient(135deg, var(--g1), var(--g2)); }
+.skill__stage::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -34px; height: 60px; border-radius: 50%; background: #fff; }
+.skill__n { position: absolute; left: 16px; top: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 14px; font: 800 20px/1 var(--display); color: var(--g1); background: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 40, 0.5); }
+.skill__hero { position: absolute; z-index: 1; left: 50%; bottom: 6px; width: 132px; height: 158px; margin-left: -66px; overflow: visible; transform-origin: 50% 100%; animation: skill-bob 2.2s ease-in-out infinite alternate; filter: drop-shadow(0 10px 10px rgba(0, 0, 40, 0.28)); }
+.swap__card--s2 .skill__hero { animation-delay: -0.7s; }
+.swap__card--s3 .skill__hero { animation-delay: -1.4s; }
+@keyframes skill-bob { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-10px) rotate(3deg); } }
+.skill__fl { position: absolute; display: flex; align-items: center; justify-content: center; min-width: 42px; height: 42px; padding: 0 10px; border-radius: 16px 16px 16px 4px; font: 800 19px/1 var(--display); font-style: normal; color: var(--g1); background: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 40, 0.5); animation: skill-fl 3s ease-in-out infinite; }
+.skill__fl--a { right: 18%; top: 16px; }
+.skill__fl--b { left: 20%; top: 64px; border-radius: 16px 16px 4px 16px; animation-delay: -1s; }
+.skill__fl--c { right: 8%; top: 92px; animation-delay: -2s; transform: scale(0.8); }
+@keyframes skill-fl { 0%, 100% { translate: 0 6px; opacity: 0.55; } 50% { translate: 0 -8px; opacity: 1; } }
+.swap__card--skill .swap__text h3 { font-size: 22px; }
+.swap__card--skill .swap__face--back { align-items: center; background: linear-gradient(140deg, var(--g1), var(--g2)); }
+.swap__card--skill .swap__face--back::after { background: rgba(8, 14, 50, 0.3); }
+.swap__card--skill .swap__face--back .swap__text { padding: 22px; }
+.swap__card--skill .swap__face--back .swap__label { color: #fff; opacity: 0.85; }
+.swap__card--skill .swap__face--back p:not(.swap__label) { font-size: 16px; line-height: 1.5; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .swap__card--skill:hover .skill__hero { animation-duration: 0.5s; }
+}
