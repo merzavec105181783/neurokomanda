@@ -815,3 +815,37 @@ body.is-typing .snow { opacity: 0; }
 .price-card__after { font-weight: 600; color: var(--ink); }
 
 .author.has-pic { align-items: start; }
+
+/* ===== Вторая волна правок: плашки первого экрана, тезис, план курса, картинки подарков ===== */
+.hero__tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.hero__tags .pill { margin: 0; }
+.pill--big { font-size: 16px; font-weight: 700; padding: 9px 18px 9px 14px; }
+.pill--age { padding-left: 18px; background: var(--sun); }
+.hero__facts li, .hero__grid--plain .hero__facts li { font-size: 16px; font-weight: 700; padding: 10px 18px; background: var(--sun); border-color: var(--ink); }
+
+.thesis { margin: 40px 0 0; font-family: var(--display); font-weight: 800; font-size: 27px; line-height: 1.15; letter-spacing: -0.02em; }
+.thesis + .helpers { margin-top: 26px; }
+.helper h3 + .helper__for { display: none; }
+
+.two-col--one { grid-template-columns: 1fr; }
+
+.plan { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+.lesson { display: flex; flex-direction: column; gap: 8px; padding: 18px; background: var(--white); border: var(--line); border-radius: 18px; }
+.lesson__n { align-self: flex-start; padding: 3px 12px; border-radius: 999px; font-family: var(--display); font-size: 12px; font-weight: 700; background: var(--sun); }
+.lesson h3 { font-size: 18px; }
+.lesson__label, .lesson__skill span { margin: 4px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.lesson__out { margin: 0; font-size: 15.500px; line-height: 1.45; }
+.lesson__skill { margin: auto 0 0; padding-top: 10px; font-size: 15px; font-weight: 700; }
+.lesson__skill span { display: block; margin: 0 0 2px; }
+
+.gift__pic { display: block; width: 72px; height: 72px; margin: 0 0 10px; }
+@media (max-width: 799px) { .gift__pic { float: right; width: 64px; height: 64px; margin: -6px 0 6px 12px; } }
+@media (min-width: 600px) { .plan { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) {
+  .pill--big { font-size: 19px; padding: 11px 22px 11px 16px; }
+  .pill--age { padding-left: 22px; }
+  .hero__grid--plain .hero__facts li { font-size: 18px; padding: 11px 22px; }
+  .thesis { font-size: 42px; margin-top: 56px; }
+  .two-col--one { grid-template-columns: 1fr; }
+  .plan { grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+}

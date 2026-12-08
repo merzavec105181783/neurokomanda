@@ -187,11 +187,7 @@ var FILMS = [
     $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены нет: место под неё не показываем
 
     var deadline = parseDate(C.discountDeadline);
-    var dl = $('#deadlineLine');
-    if (dl && deadline) {
-      dl.textContent = 'Цена первой группы действует до ' + dayMonth(deadline) + '.';
-      show(dl, true);
-    }
+    if (deadline) $$('[data-deadline-date]').forEach(function (n) { n.textContent = dayMonth(deadline); });
 
     var sched = clean(C.scheduleText), tz = clean(C.timezoneLabel);
     var line = $('#scheduleLine');

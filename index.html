@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Курс, где дети 9-14 лет создают свои мультфильмы с помощью ИИ</title>
   <meta name="description" content="Онлайн-курс для детей 9-14 лет. Ребёнок снимает свой мультфильм и учится думать, говорить и договариваться. Живые занятия с педагогом, группа до 6 детей одного возраста.">
-  <meta name="theme-color" content="#05061a">
+  <meta name="theme-color" content="#e9f5ff">
   <meta property="og:title" content="Ребёнок снимает свой мультфильм и учится думать, говорить и договариваться">
   <meta property="og:description" content="Онлайн-курс для детей 9-14 лет. Живые занятия с педагогом, группа до 6 детей одного возраста.">
   <meta property="og:type" content="website">
@@ -15,7 +15,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/neon.css">
-  <script>document.documentElement.className = 'js';</script>
+  <link rel="stylesheet" href="css/light.css">
+  <script>
+    document.documentElement.className = 'js';
+    // Предпросмотр вариантов оформления: ?theme=sky, ?theme=lilac, ?theme=peach
+    (function () { var t = /[?&]theme=(sky|lilac|peach)\b/.exec(location.search); if (t) document.documentElement.setAttribute('data-theme', t[1]); })();
+  </script>
 </head>
 <body>
 
@@ -79,15 +84,17 @@
 <section class="hero" data-section="hero">
   <div class="container hero__grid hero__grid--plain">
     <div class="hero__text">
-      <p class="pill"><span class="pill__dot"></span>Онлайн-курс для детей 9-14 лет<span data-start-wrap> · старт <span data-start-date>12 декабря</span></span> · подарок на Новый год</p>
+      <div class="hero__tags">
+        <p class="pill pill--big"><span class="pill__dot"></span><span>Онлайн-курс «<span data-course-name>Мегатворец</span>»</span><span data-start-wrap> · старт <span data-start-date>15 декабря</span></span></p>
+        <p class="pill pill--big pill--age">Для детей 9-14 лет</p>
+      </div>
       <h1>Ребёнок снимает свой <mark>мультфильм</mark> и учится думать, говорить и&nbsp;договариваться</h1>
-      <p class="hero__sub">Курс, на который, возможно, впервые не придётся уговаривать. 6 живых занятий, и в конце у ребёнка свой мультфильм с его именем в титрах.</p>
 
       <div class="hero__cta">
         <a class="btn btn--primary btn--big" href="#signup" id="heroCta" data-goal="cta_hero">Занять место</a>
         <a class="btn btn--ghost btn--big" href="#films" data-goal="cta_films">Смотреть, что создаёт ИИ</a>
       </div>
-      <p class="hero__price"><span data-price-wrap><b data-price-first>5000 ₽</b> за весь курс: 6 занятий по 60 минут. </span>Заявка ещё не оплата: сначала ответим на ваши вопросы.</p>
+      <p class="hero__price"><span data-price-wrap><b data-price-first>5000 ₽</b> за весь курс: 8 занятий по 60 минут. </span>Заявка ещё не оплата: сначала ответим на ваши вопросы.</p>
     </div>
 
     <!-- 3D-объект: вращающийся куб на орбитах. Только украшение. -->
@@ -102,7 +109,6 @@
 
     <div class="hero__extras">
       <ul class="hero__facts">
-        <li class="is-key">не понравится первое занятие, вернём всю сумму</li>
         <li>живые занятия с педагогом</li>
         <li>группа до 6 детей одного возраста</li>
         <li>без программирования</li>
@@ -186,33 +192,28 @@
     <p class="lead">Когда ребёнку интересно, он учится без напоминаний. Фильм хочется доделать, поэтому уговаривать обычно не приходится. А чтобы фильм получился, ему придётся думать, говорить и договариваться.</p>
     <p class="lead">Мы не просто учим делать мультфильмы с помощью ИИ. Мультфильм для нас способ развить три навыка.</p>
 
+    <p class="thesis">Что развиваем на курсе</p>
+
     <div class="helpers">
       <article class="helper reveal">
         <span class="helper__n">1</span>
         <h3>Критическое мышление</h3>
         <p class="helper__for">На занятии</p>
         <p>Ребёнок строит сюжет по цепочке «почему герой так поступил и что из этого вышло». Нейросеть рисует кадр не так, как он задумал, и он ищет причину и исправляет запрос. Чужой фильм он оценивает по критериям, а не по «нравится или нет».</p>
-        <p class="helper__for helper__for--home">Что вы заметите дома</p>
-        <p>Он чаще спрашивает «а откуда ты это знаешь?» и не верит первому ответу.</p>
       </article>
       <article class="helper reveal">
         <span class="helper__n">2</span>
         <h3>Грамотная речь</h3>
         <p class="helper__for">На занятии</p>
         <p>Педагог говорит около 20% времени, остальное время говорят дети. Каждый защищает свой замысел перед группой и отвечает на вопросы.</p>
-        <p class="helper__for helper__for--home">Что вы заметите дома</p>
-        <p>Он объясняет связно и доводит мысль до конца.</p>
       </article>
       <article class="helper reveal">
         <span class="helper__n">3</span>
         <h3>Коммуникация</h3>
         <p class="helper__for">На занятии</p>
         <p>Дети работают в парах и тройках и дают друг другу обратную связь по правилу: что получилось, что непонятно, что бы я изменил. Они учатся замечать, как реагирует собеседник и как звучат они сами.</p>
-        <p class="helper__for helper__for--home">Что вы заметите дома</p>
-        <p>Он спорит по делу и слышит возражение.</p>
       </article>
     </div>
-    <p class="lead lead--strong">Этот курс задуман как необычный опыт. Возможно, вам впервые не придётся напоминать о занятии и уговаривать сесть за компьютер. Мы строим уроки так, чтобы ребёнок сам ждал следующей встречи и шёл на неё с горящими глазами: ему важно узнать, что станет с его героем. А если после первого занятия этого не случится, мы вернём всю сумму.</p>
   </div>
 </section>
 
@@ -237,22 +238,22 @@
       </thead>
       <tbody>
           <tr class="reveal">
-            <th scope="row" data-label="Привычный подарок">Гаджеты: смартфон, планшет, ноутбук, наушники, умные часы</th>
+            <th scope="row" data-label="Привычный подарок"><img class="gift__pic" src="img/gifts/gadgets.png" alt="" width="72" height="72" loading="lazy">Гаджеты: смартфон, планшет, ноутбук, наушники, умные часы</th>
             <td data-label="Что обычно происходит">Новый экран радует сильно. Только открыты на нём чаще всего те же короткие ролики, что и на старом.</td>
             <td class="gift__course" data-label="Что даёт курс мультфильмов">Ребёнок оказывается по другую сторону экрана: он сам придумывает и создаёт то, что смотрят другие. Если гаджет уже куплен, курс покажет, что на нём можно делать кроме просмотра.</td>
           </tr>
           <tr class="reveal">
-            <th scope="row" data-label="Привычный подарок">Игры: приставка, новые игры, игровые подписки</th>
+            <th scope="row" data-label="Привычный подарок"><img class="gift__pic" src="img/gifts/games.png" alt="" width="72" height="72" loading="lazy">Игры: приставка, новые игры, игровые подписки</th>
             <td data-label="Что обычно происходит">Игра увлекает, потому что результат виден сразу. Когда она пройдена, на руках ничего не остаётся.</td>
             <td class="gift__course" data-label="Что даёт курс мультфильмов">Тот же азарт: придумал сцену и через несколько минут увидел её на экране. Только в конце у ребёнка собственный фильм, который можно показать бабушке и друзьям.</td>
           </tr>
           <tr class="reveal">
-            <th scope="row" data-label="Привычный подарок">Вещи и игрушки: фигурки, куклы, самокат, гироскутер</th>
+            <th scope="row" data-label="Привычный подарок"><img class="gift__pic" src="img/gifts/toys.png" alt="" width="72" height="72" loading="lazy">Вещи и игрушки: фигурки, куклы, самокат, гироскутер</th>
             <td data-label="Что обычно происходит">Игрушка любима в январе, а к лету часто лежит в коробке. Самокат зимой ждёт тепла в коридоре.</td>
-            <td class="gift__course" data-label="Что даёт курс мультфильмов">Курс начинается <span data-start-date>12 декабря</span>, ждать весны не нужно. Мультфильм с именем ребёнка в титрах остаётся в семейном архиве.</td>
+            <td class="gift__course" data-label="Что даёт курс мультфильмов">Курс начинается <span data-start-date>15 декабря</span>, ждать весны не нужно. Мультфильм с именем ребёнка в титрах остаётся в семейном архиве.</td>
           </tr>
           <tr class="reveal">
-            <th scope="row" data-label="Привычный подарок">Деньги и сертификаты: конверт, подарочная карта</th>
+            <th scope="row" data-label="Привычный подарок"><img class="gift__pic" src="img/gifts/money.png" alt="" width="72" height="72" loading="lazy">Деньги и сертификаты: конверт, подарочная карта</th>
             <td data-label="Что обычно происходит">Это удобно, но через месяц трудно вспомнить, на что ушли деньги.</td>
             <td class="gift__course" data-label="Что даёт курс мультфильмов">Ребёнок запоминает не сумму, а то, что он сделал сам. Премьеру фильма смотрит вся семья.</td>
           </tr>
@@ -287,7 +288,7 @@
       </article>
       <article class="fear reveal">
         <p class="fear__q">«Бросит через неделю»</p>
-        <p>Курс короткий: всего 6 занятий. На каждом ребёнок заканчивает видимую часть фильма, а впереди его ждёт премьера для семьи. Бросать на середине обидно ему самому. Если первое занятие не понравится, вернём всю сумму.</p>
+        <p>Курс короткий: всего 8 занятий. На каждом ребёнок заканчивает видимую часть фильма, а впереди его ждёт премьера для семьи. Бросать на середине обидно ему самому. Если первое занятие не понравится, вернём всю сумму.</p>
       </article>
       <article class="fear reveal">
         <p class="fear__q">«Ему 9, а в группе будут подростки?»</p>
@@ -295,7 +296,7 @@
       </article>
       <article class="fear reveal">
         <p class="fear__q">«Это безопасно?»</p>
-        <p>Педагог видит всё, что создаёт каждый ребёнок, и ведёт группу от первой до последней минуты. От семьи нужен только компьютер или планшет, всё остальное мы настроим и объясним сами.</p>
+        <p>Педагог видит всё, что создаёт каждый ребёнок, и ведёт группу от первой до последней минуты. От семьи нужен только компьютер и стабильный интернет, всё остальное мы настроим и объясним сами.</p>
       </article>
     </div>
   </div>
@@ -312,31 +313,76 @@
       <div class="bubble-slot" data-bubble="format"></div>
     </div>
 
-    <div class="two-col">
+    <div class="two-col two-col--one">
       <div class="pcard reveal">
         <h3>На занятиях</h3>
         <ul class="ticks">
-          <li>6 занятий по 60 минут, старт <span data-start-date>12 декабря</span>. Группа до 6 детей, собираем по возрасту и навыкам. Расписание согласуем с каждой группой отдельно.</li>
+          <li>8 занятий по 60 минут, старт <span data-start-date>15 декабря</span>. Группа до 6 детей, собираем по возрасту и навыкам. Расписание согласуем с каждой группой отдельно.</li>
           <li>Два личных письма от педагога: что у ребёнка получается и на что обратить внимание дома</li>
           <li>В конце премьера: ребёнок показывает свой фильм семье и отвечает на вопросы</li>
         </ul>
         <p class="pcard__note" id="scheduleLine" hidden></p>
       </div>
-      <div class="pcard reveal">
-        <h3>Что нужно от семьи</h3>
-        <p class="pcard__accent">Нужен только компьютер или планшет с интернетом. Программировать не нужно, опыт работы с нейросетями не нужен.</p>
-      </div>
     </div>
 
-    <h3 class="path__title" id="program">От идеи до премьеры</h3>
-    <ol class="path path--short">
-      <li class="step reveal"><span class="step__n">1</span><h3>Идея и герой</h3></li>
-      <li class="step reveal"><span class="step__n">2</span><h3>Сюжет</h3></li>
-      <li class="step reveal"><span class="step__n">3</span><h3>Кадры</h3></li>
-      <li class="step reveal"><span class="step__n">4</span><h3>Обратная связь от группы</h3></li>
-      <li class="step reveal"><span class="step__n">5</span><h3>Доработка</h3></li>
-      <li class="step reveal"><span class="step__n">6</span><h3>Звук и монтаж</h3></li>
-      <li class="step step--final reveal"><span class="step__n">7</span><h3>Премьера</h3></li>
+    <h3 class="path__title" id="program">План курса: от идеи до премьеры</h3>
+    <ol class="plan">
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 1</span>
+        <h3>Идея и герой</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">Паспорт героя + картинка героя</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Креативность</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 2</span>
+        <h3>Сюжет и раскадровка</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">3 концовки, выбрана одна; раскадровка из 4 сцен; фраза «Мой мультик про…»</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Мышление</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 3</span>
+        <h3>Кадры</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">4 картинки сцен с одним и тем же героем</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Мышление</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 4</span>
+        <h3>Оживление</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">4 промпта движения, 1 оживший клип на уроке</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Мышление, коммуникация</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 5</span>
+        <h3>Кинокритики</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">Просмотр 4 своих клипов, 1 клип на переделку с объяснением</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Коммуникация</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 6</span>
+        <h3>Голос</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">Текст озвучки и запись голоса в два дубля</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Речь</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">Урок 7</span>
+        <h3>Монтаж</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">Мультик в CapCut: клипы, голос, музыка, титры, экспорт в MP4</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Мышление</p>
+      </li>
+      <li class="lesson lesson--final reveal">
+        <span class="lesson__n">Урок 8</span>
+        <h3>Премьера</h3>
+        <p class="lesson__label">Что у ребёнка в конце</p>
+        <p class="lesson__out">Показ и защита перед родителями</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Речь, коммуникация</p>
+      </li>
     </ol>
 
     <div class="cta-band reveal">
@@ -369,9 +415,8 @@
         <p class="author__role">Педагог, аспирант Курганского государственного университета, основатель образовательного центра «Перезагрузка»</p>
         <div class="author__cols">
           <div class="author__text">
-            <p>9 лет назад я с нуля создала онлайн-центр «Перезагрузка» и руковожу им до сих пор. Мы готовим школьников к ОГЭ и ЕГЭ, и за эти годы у нас училось более 2000 детей.</p>
-            <p>За это время я много раз видела одно и то же: ребёнок знает предмет, но не может выстроить мысль и объяснить её другому. Мультфильм оказался способом тренировать именно это, потому что без понятного сюжета фильм просто не получается.</p>
-            <p>Сейчас я пишу научную работу о том, как искусственный интеллект помогает школьникам учиться. Курс вырос из этого исследования и из домашних занятий с дочкой.</p>
+            <p>Курс вырос из моей научной работы о том, как искусственный интеллект помогает школьникам учиться, и из домашних занятий с дочкой.</p>
+            <p class="author__last">Все занятия веду я сама, от первой встречи до премьеры, и знаю каждого ребёнка по имени.</p>
           </div>
           <ul class="author__lines">
             <li>9 лет руководит образовательным центром, созданным с нуля</li>
@@ -379,7 +424,6 @@
             <li>Победитель конкурса Фонда президентских грантов, 2019 год</li>
           </ul>
         </div>
-        <p class="author__last">Все занятия веду я сама, от первой встречи до премьеры. Я знаю каждого ребёнка по имени и сама пишу родителям о том, что у него получается.</p>
       </div>
     </div>
   </div>
@@ -405,14 +449,14 @@
     <div class="price">
       <div class="price__intro">
         <p class="eyebrow"><b></b> Стоимость</p>
-        <h2>Цена первого набора</h2>
+        <h2>Цена до <span data-deadline-date>12 декабря</span></h2>
         <p class="lead">Курс новый, а центр нет: «Перезагрузка» 9 лет учит школьников онлайн.</p>
         <div class="bubble-slot" data-bubble="price"></div>
         <div class="guarantee">
           <span class="guarantee__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.600-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <p><b>Риск на нас.</b> Если после первого занятия ребёнку не понравится, возвращаем всю сумму.</p>
+          <p>Если первое занятие ребёнку не понравится, вернём всю сумму.</p>
         </div>
         <svg class="tree tree--price" aria-hidden="true"><use href="#xmasTree"/></svg>
       </div>
@@ -420,10 +464,9 @@
       <div class="price-card reveal">
         <p class="price-card__price" data-price-wrap><span data-price-first>5000 ₽</span> <small>за весь курс</small></p>
         <p class="price-card__next">Со второй группы курс будет стоить 8000 ₽. Взамен просим об одном: после курса честно рассказать, что понравилось и что нет.</p>
-        <p class="price-card__deadline" id="deadlineLine" hidden></p>
 
         <ul class="ticks">
-          <li>6 живых занятий по 60 минут</li>
+          <li>8 живых занятий по 60 минут</li>
           <li>Группа до 6 детей по возрасту и навыкам</li>
           <li>Все занятия ведёт автор курса</li>
           <li>Свой мультфильм с именем ребёнка в титрах</li>
@@ -459,15 +502,15 @@
     <div class="faq">
       <details name="faq" open>
         <summary>Когда начинается курс?</summary>
-        <p>Курс стартует <span data-start-date>12 декабря</span>. Дни и время занятий согласуем с каждой группой отдельно, чтобы всем было удобно.</p>
+        <p>Курс стартует <span data-start-date>15 декабря</span>. Дни и время занятий согласуем с каждой группой отдельно, чтобы всем было удобно.</p>
       </details>
       <details name="faq">
         <summary>Сколько длится курс?</summary>
-        <p>6 занятий по 60 минут. Последняя встреча: премьера фильмов для семей.</p>
+        <p>8 занятий по 60 минут. Последняя встреча: премьера фильмов для семей.</p>
       </details>
       <details name="faq">
         <summary>Что нужно для занятий?</summary>
-        <p>Компьютер или планшет с интернетом. Больше ничего покупать и устанавливать заранее не нужно, перед первым занятием мы пришлём короткую инструкцию и поможем подготовиться.</p>
+        <p>Нужен только компьютер и стабильный интернет. Больше ничего покупать и устанавливать заранее не нужно, перед первым занятием мы пришлём короткую инструкцию и поможем подготовиться.</p>
       </details>
       <details name="faq">
         <summary>Ребёнок никогда не работал с нейросетями. Справится?</summary>
