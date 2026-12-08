@@ -132,8 +132,9 @@
 <section class="hero" data-section="hero">
   <div class="container hero__grid hero__grid--plain">
     <div class="hero__text">
-      <div class="hero__tags">
-        <p class="pill pill--big"><span class="pill__dot"></span><span>Онлайн-курс «<span data-course-name>Мегатворец</span>»</span><span data-start-wrap> · старт <span data-start-date>20 декабря</span></span></p>
+      <p class="hero__brand"><small>Онлайн-курс</small><span data-course-name>Мегатворец</span></p>
+        <div class="hero__tags">
+        <p class="pill pill--big" data-start-wrap><span class="pill__dot"></span><span>Старт <span data-start-date>20 декабря</span></span></p>
         <p class="pill pill--big pill--age">Для детей 9-14 лет</p>
       </div>
       <h1>Ребёнок снимает свой <mark>мультфильм</mark> и учится думать, говорить и&nbsp;договариваться</h1>
@@ -248,8 +249,7 @@
           <div class="swap__face swap__face--front">
             <div class="skill__stage" aria-hidden="true">
               <span class="skill__n">1</span>
-              <i class="skill__fl skill__fl--a">?</i><i class="skill__fl skill__fl--b">!</i><i class="skill__fl skill__fl--c">?</i>
-              <svg class="skill__hero" viewBox="0 0 100 120"><use href="#heroFox"/></svg>
+              <video muted loop playsinline disablepictureinpicture preload="none" poster="img/skills/think.jpg" data-auto-src="video/skills/think.mp4"></video>
             </div>
             <div class="swap__text">
               <h3>Критическое мышление</h3>
@@ -258,7 +258,7 @@
           </div>
           <div class="swap__face swap__face--back">
             <div class="swap__text">
-              <p class="swap__label">На занятии</p>
+              <p class="skill__back">На занятии</p>
               <p>Ребёнок строит сюжет по цепочке «почему герой так поступил и что из этого вышло». Нейросеть рисует кадр не так, как он задумал, и он ищет причину и исправляет запрос. Чужой фильм он оценивает по критериям, а не по «нравится или нет».</p>
             </div>
           </div>
@@ -269,8 +269,7 @@
           <div class="swap__face swap__face--front">
             <div class="skill__stage" aria-hidden="true">
               <span class="skill__n">2</span>
-              <i class="skill__fl skill__fl--a">А</i><i class="skill__fl skill__fl--b">Я</i><i class="skill__fl skill__fl--c">«»</i>
-              <svg class="skill__hero" viewBox="0 0 100 120"><use href="#heroPenguin"/></svg>
+              <video muted loop playsinline disablepictureinpicture preload="none" poster="img/skills/speak.jpg" data-auto-src="video/clips/s7.mp4"></video>
             </div>
             <div class="swap__text">
               <h3>Грамотная речь</h3>
@@ -279,7 +278,7 @@
           </div>
           <div class="swap__face swap__face--back">
             <div class="swap__text">
-              <p class="swap__label">На занятии</p>
+              <p class="skill__back">На занятии</p>
               <p>Педагог говорит около 20% времени, остальное время говорят дети. Каждый защищает свой замысел перед группой и отвечает на вопросы.</p>
             </div>
           </div>
@@ -290,8 +289,7 @@
           <div class="swap__face swap__face--front">
             <div class="skill__stage" aria-hidden="true">
               <span class="skill__n">3</span>
-              <i class="skill__fl skill__fl--a">ты</i><i class="skill__fl skill__fl--b">я</i><i class="skill__fl skill__fl--c">мы</i>
-              <svg class="skill__hero" viewBox="0 0 100 120"><use href="#heroBunny"/></svg>
+              <video muted loop playsinline disablepictureinpicture preload="none" poster="img/skills/talk.jpg" data-auto-src="video/clips/s4.mp4"></video>
             </div>
             <div class="swap__text">
               <h3>Коммуникация</h3>
@@ -300,7 +298,7 @@
           </div>
           <div class="swap__face swap__face--back">
             <div class="swap__text">
-              <p class="swap__label">На занятии</p>
+              <p class="skill__back">На занятии</p>
               <p>Дети работают в парах и тройках и дают друг другу обратную связь по правилу: что получилось, что непонятно, что бы я изменил. Они учатся замечать, как реагирует собеседник и как звучат они сами.</p>
             </div>
           </div>
@@ -316,7 +314,7 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow"><b></b> Подарок</p>
-        <h2>Что обычно дарят подросткам на Новый год</h2>
+        <h2>Что обычно дарят детям</h2>
       </div>
     </div>
     <p class="lead">Наведите на подарок или нажмите на него: покажем, что вместо этого даёт курс мультфильмов.</p>
@@ -426,27 +424,92 @@
       <div class="bubble-slot" data-bubble="compare"></div>
     </div>
 
-    <div class="fears">
-      <article class="fear reveal">
-        <p class="fear__q">«Ещё час у экрана»</p>
-        <p>Ребёнок не смотрит, а создаёт и разговаривает с группой.</p>
-      </article>
-      <article class="fear reveal">
-        <p class="fear__q">«Нейросеть всё сделает за него»</p>
-        <p>Сюжет, героя и решения придумывает ребёнок, нейросеть только рисует по его описанию.</p>
-      </article>
-      <article class="fear reveal">
-        <p class="fear__q">«Бросит через неделю»</p>
-        <p>Курс короткий: всего 8 занятий. На каждом ребёнок заканчивает видимую часть фильма, а впереди его ждёт премьера для семьи. Бросать на середине обидно ему самому. Если первое занятие не понравится, вернём всю сумму.</p>
-      </article>
-      <article class="fear reveal">
-        <p class="fear__q">«Ему 9, а в группе будут подростки?»</p>
-        <p>Группы собираем по возрасту и навыкам, поэтому ребёнок занимается с ровесниками своего уровня.</p>
-      </article>
-      <article class="fear reveal">
-        <p class="fear__q">«Это безопасно?»</p>
-        <p>Педагог видит всё, что создаёт каждый ребёнок, и ведёт группу от первой до последней минуты. От семьи нужен только компьютер и стабильный интернет, всё остальное мы настроим и объясним сами.</p>
-      </article>
+    <div class="swap swap--fears">
+      <div class="swap__card swap__card--fear swap__card--f1 reveal" role="button" tabindex="0" aria-pressed="false">
+        <div class="swap__inner">
+          <div class="swap__face swap__face--front">
+            <div class="swap__text">
+              <p class="swap__label">Страх</p>
+              <p class="fear__big">«Ещё час у экрана»</p>
+              <span class="swap__hint">Как на самом деле <b aria-hidden="true">↻</b></span>
+            </div>
+          </div>
+          <div class="swap__face swap__face--back">
+            <div class="swap__text">
+              <p class="swap__label">На самом деле</p>
+              <p>Здесь ребёнок не смотрит, а создаёт: придумывает, объясняет и обсуждает с группой. Это час работы головой, а не час роликов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swap__card swap__card--fear swap__card--f2 reveal" role="button" tabindex="0" aria-pressed="false">
+        <div class="swap__inner">
+          <div class="swap__face swap__face--front">
+            <div class="swap__text">
+              <p class="swap__label">Страх</p>
+              <p class="fear__big">«Нейросеть всё сделает за него»</p>
+              <span class="swap__hint">Как на самом деле <b aria-hidden="true">↻</b></span>
+            </div>
+          </div>
+          <div class="swap__face swap__face--back">
+            <div class="swap__text">
+              <p class="swap__label">На самом деле</p>
+              <p>Сюжет, героя и все решения придумывает ребёнок. Нейросеть только рисует по его описанию, как карандаш в руке.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swap__card swap__card--fear swap__card--f3 reveal" role="button" tabindex="0" aria-pressed="false">
+        <div class="swap__inner">
+          <div class="swap__face swap__face--front">
+            <div class="swap__text">
+              <p class="swap__label">Страх</p>
+              <p class="fear__big">«Бросит через неделю»</p>
+              <span class="swap__hint">Как на самом деле <b aria-hidden="true">↻</b></span>
+            </div>
+          </div>
+          <div class="swap__face swap__face--back">
+            <div class="swap__text">
+              <p class="swap__label">На самом деле</p>
+              <p>На каждом занятии готова видимая часть фильма, а впереди премьера для семьи. Если первое занятие не понравится, вернём всю сумму.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swap__card swap__card--fear swap__card--f4 reveal" role="button" tabindex="0" aria-pressed="false">
+        <div class="swap__inner">
+          <div class="swap__face swap__face--front">
+            <div class="swap__text">
+              <p class="swap__label">Страх</p>
+              <p class="fear__big">«Ему 9, а в группе будут подростки?»</p>
+              <span class="swap__hint">Как на самом деле <b aria-hidden="true">↻</b></span>
+            </div>
+          </div>
+          <div class="swap__face swap__face--back">
+            <div class="swap__text">
+              <p class="swap__label">На самом деле</p>
+              <p>Группы собираем по возрасту и навыкам. Ребёнок занимается с ровесниками своего уровня, в группе до 6 детей.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swap__card swap__card--fear swap__card--f5 reveal" role="button" tabindex="0" aria-pressed="false">
+        <div class="swap__inner">
+          <div class="swap__face swap__face--front">
+            <div class="swap__text">
+              <p class="swap__label">Страх</p>
+              <p class="fear__big">«Это безопасно?»</p>
+              <span class="swap__hint">Как на самом деле <b aria-hidden="true">↻</b></span>
+            </div>
+          </div>
+          <div class="swap__face swap__face--back">
+            <div class="swap__text">
+              <p class="swap__label">На самом деле</p>
+              <p>Педагог видит всё, что создаёт каждый ребёнок, и ведёт группу от первой до последней минуты. Всё нужное настроим и объясним сами.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -477,6 +540,7 @@
     <h3 class="path__title" id="program">План курса: от идеи до премьеры</h3>
     <ol class="plan">
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/1.jpg" alt="Мультяшный герой среди ракушек" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 1</span>
         <h3>Идея и герой</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -484,6 +548,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Креативность</p>
       </li>
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/2.jpg" alt="Девочка пишет в тетради у окна" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 2</span>
         <h3>Сюжет и раскадровка</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -491,6 +556,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Мышление</p>
       </li>
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/3.jpg" alt="Девочка в зимнем лесу" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 3</span>
         <h3>Кадры</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -498,6 +564,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Мышление</p>
       </li>
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/4.jpg" alt="Девочка бежит со щенком" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 4</span>
         <h3>Оживление</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -505,6 +572,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Мышление, коммуникация</p>
       </li>
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/5.jpg" alt="Три пушистых героя с разными эмоциями" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 5</span>
         <h3>Кинокритики</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -512,6 +580,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Коммуникация</p>
       </li>
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/6.jpg" alt="Герои кричат в кабине корабля" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 6</span>
         <h3>Голос</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -519,6 +588,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Речь</p>
       </li>
       <li class="lesson reveal">
+        <img class="lesson__pic" src="img/plan/7.jpg" alt="Пульт управления с экранами" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 7</span>
         <h3>Монтаж</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>
@@ -526,6 +596,7 @@
         <p class="lesson__skill"><span>Навык в фокусе</span> Мышление</p>
       </li>
       <li class="lesson lesson--final reveal">
+        <img class="lesson__pic" src="img/plan/8.jpg" alt="Лучи прожекторов над городом" width="480" height="300" loading="lazy">
         <span class="lesson__n">Урок 8</span>
         <h3>Премьера</h3>
         <p class="lesson__label">Что у ребёнка в конце</p>

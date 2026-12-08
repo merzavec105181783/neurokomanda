@@ -798,7 +798,7 @@ var FILMS = [
     if (!cards.length) return;
     var hover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     function film(card, on) {
-      var v = card.querySelector('video');
+      var v = card.querySelector('.swap__face--back video');
       if (!v) return;
       if (on && !reduceMotion) {
         if (!v.getAttribute('src')) { v.muted = true; v.src = v.getAttribute('data-swap-src'); }
@@ -836,6 +836,22 @@ var FILMS = [
         peek.observe(first);
       });
     }
+  }
+
+  /* ---------- Ролики в карточках: играют, только пока карточка на экране ---------- */
+  function initAutoVideos() {
+    var vids = $$('video[data-auto-src]');
+    if (!vids.length || reduceMotion || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          if (!v.getAttribute('src')) { v.muted = true; v.src = v.getAttribute('data-auto-src'); }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else v.pause();
+      });
+    }, { rootMargin: '100px' });
+    vids.forEach(function (v) { io.observe(v); });
   }
 
   /* ---------- Прокрутка: прогресс, шапка, появление блоков, кнопка ---------- */
@@ -914,6 +930,7 @@ var FILMS = [
   initSnow();
   initCube();
   initSwap();
+  initAutoVideos();
   initScroll();
   initCalmForm();
 })();
