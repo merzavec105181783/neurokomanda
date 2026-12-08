@@ -11,23 +11,19 @@
    Пока файла видео нет, карточка показывает обложку, а если нет
    и обложки, заглушку «Скоро премьера». Пустые строки не показываются.
    ===================================================================== */
+// Ролики для двух бегущих лент «Такие работы сможет научиться создавать ваш ребёнок».
+// short: короткие сцены (3-5 секунд), long: эпизоды (10-15 секунд).
+// Файлы лежат в папке video/clips. Нет файла: на его месте переливается пустая карточка.
+var CLIPS = {
+  short: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+  long: ["l1", "l2", "l3", "l4", "l5", "l6"]
+};
+
 var FILMS = [
   { file: "video/film-1.mp4", poster: "video/poster-1.jpg", title: "", author: "", about: "" },
   { file: "video/film-2.mp4", poster: "video/poster-2.jpg", title: "", author: "", about: "" },
   { file: "video/film-3.mp4", poster: "video/poster-3.jpg", title: "", author: "", about: "" }
 ];
-
-/* =====================================================================
-   КИНОЛЕНТЫ: два встречных потока коротких видео под первым экраном.
-   Каждое имя из списка - это пара файлов в папке video/reel:
-   имя.mp4 (клип 3-5 секунд без звука) и имя.jpg (обложка).
-   Чтобы заменить клип своим, положите туда файлы и впишите имя сюда.
-   top - верхняя лента (едет вправо), bottom - нижняя (едет влево).
-   ===================================================================== */
-var REEL = {
-  top:    ["sprite-1", "wing-2", "llama-2", "spring-2", "coffee-1", "bunny-1", "llama-3"],
-  bottom: ["wing-1", "llama-1", "coffee-2", "sprite-2", "wing-3", "spring-1", "llama-4"]
-};
 
 (function () {
   'use strict';
@@ -299,14 +295,45 @@ var REEL = {
   }
 
   /* ---------- Витрина: мультфильмы учеников ---------- */
+  /* ---------- Бегущие ленты с ИИ-роликами ---------- */
+  function fillReel() {
+    var rows = [['#reelShort', CLIPS.short], ['#reelLong', CLIPS.long]];
+    var canWatch = 'IntersectionObserver' in window;
+    rows.forEach(function (r) {
+      var row = doc.querySelector(r[0]), names = r[1] || [];
+      if (!row || !names.length) { show(row, false); return; }
+      var track = el('div', 'reel__track');
+      track.style.setProperty('--dur', (names.length * 7) + 's');
+      // Список повторяется дважды: когда первая половина уехала, вторая стоит ровно на её месте.
+      names.concat(names).forEach(function (name, i) {
+        var card = el('div', 'clip');
+        if (i >= names.length) card.setAttribute('aria-hidden', 'true');
+        var v = doc.createElement('video');
+        v.muted = true; v.loop = true; v.preload = 'none';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
+        v.src = 'video/clips/' + name + '.mp4';
+        v.addEventListener('playing', function () { card.classList.add('is-ready'); });
+        card.appendChild(v);
+        track.appendChild(card);
+      });
+      row.appendChild(track);
+      // Ролики играют, только пока лента на экране.
+      function run(on) {
+        [].forEach.call(row.querySelectorAll('video'), function (v) {
+          if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }
+      if (canWatch) new IntersectionObserver(function (e) { run(e[0].isIntersecting); }, { rootMargin: '200px' }).observe(row);
+      else run(true);
+    });
+  }
+
   function fillFilms() {
     var box = $('#filmsList');
     var list = (typeof FILMS !== 'undefined' && Array.isArray(FILMS)) ? FILMS : [];
     if (!box || !list.length) { show($('#films'), false); return; }
     var players = [];
-    var section = $('#films');
-    show(section, false);
-    function reveal() { show(section, true); }
 
     list.forEach(function (f) {
       var file = safeUrl(f && f.file), poster = safeUrl(f && f.poster);
@@ -332,7 +359,7 @@ var REEL = {
         img.alt = title ? 'Кадр из мультфильма «' + title + '»' : '';
         img.hidden = true;
         img.addEventListener('load', function () {
-          img.hidden = false; screen.classList.add('has-poster'); reveal();
+          img.hidden = false; screen.classList.add('has-poster');
           var v = screen.querySelector('video'); if (v) v.poster = poster;
         });
         img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
@@ -344,7 +371,6 @@ var REEL = {
       // Видео: кнопка «пуск» появляется, только если файл лежит на месте. Само видео до нажатия не грузится.
       fetch(file, { method: 'HEAD' }).then(function (r) {
         if (!r.ok) return;
-        reveal();
         var video = doc.createElement('video');
         video.preload = 'none';
         video.setAttribute('playsinline', '');
@@ -365,62 +391,12 @@ var REEL = {
         });
         video.addEventListener('play', function () { players.forEach(function (v) { if (v !== video) v.pause(); }); });
         players.push(video);
+        show(doc.getElementById('filmsWrap'), true);   // работы учеников видны, только когда есть хотя бы один фильм
         screen.appendChild(video);
         screen.appendChild(play);
         screen.classList.add('has-video');
       }).catch(function () { /* файла пока нет: остаётся обложка или заглушка */ });
     });
-  }
-
-  /* ---------- Киноленты ---------- */
-  function initReel() {
-    var hero = $('#heroVideo');
-    if (hero && reduceMotion) { hero.removeAttribute('autoplay'); hero.pause(); }
-
-    var rows = $$('[data-reel]');
-    if (!rows.length || typeof REEL === 'undefined') return;
-    var videos = [];
-
-    rows.forEach(function (row) {
-      var names = (REEL[row.getAttribute('data-reel')] || []).filter(function (n) { return /^[\w-]+$/.test(n); });
-      if (!names.length) { show(row, false); return; }
-      var track = el('div', 'reel__track');
-      // Лента повторяется чётное число раз: сдвиг на половину ширины даёт бесшовный круг.
-      var passes = names.length * 340 < window.screen.width ? 4 : 2;
-      for (var p = 0; p < passes; p++) {
-        names.forEach(function (name) {
-          var card = el('div', 'reel__card');
-          var v = doc.createElement('video');
-          v.muted = true; v.loop = true; v.playsInline = true;
-          v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-          v.preload = 'none';
-          v.poster = 'video/reel/' + name + '.jpg';
-          v.setAttribute('data-src', 'video/reel/' + name + '.mp4');
-          v.tabIndex = -1;
-          card.appendChild(v);
-          track.appendChild(card);
-          videos.push(v);
-        });
-      }
-      row.appendChild(track);
-    });
-
-    if (reduceMotion || !('IntersectionObserver' in window)) return;   // остаются обложки
-
-    // Играют только клипы, которые сейчас на экране. Файл грузится при первом появлении.
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var v = en.target;
-        if (en.isIntersecting) {
-          if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
-          var pr = v.play();
-          if (pr && pr.catch) pr.catch(function () { /* автозапуск запрещён: остаётся обложка */ });
-        } else if (!v.paused) {
-          v.pause();
-        }
-      });
-    }, { rootMargin: '100px 200px' });
-    videos.forEach(function (v) { io.observe(v); });
   }
 
   /* ---------- Контакты и реквизиты ---------- */
@@ -840,6 +816,7 @@ var REEL = {
   fillSeats();
   fillPayments();
   fillReviews();
+  fillReel();
   fillFilms();
   fillContacts();
   fillLegal();
@@ -847,7 +824,6 @@ var REEL = {
   $$('[data-share]').forEach(bindShare);
   initForm();
   initVideo();
-  initReel();
   initSnow();
   initScroll();
   initCalmForm();
