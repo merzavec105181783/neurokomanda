@@ -1,4 +1,22 @@
-/* Нейрокоманда. Вся логика страницы. Данные берутся из config.js. */
+/* Курс мультфильмов. Вся логика страницы. Данные берутся из config.js. */
+
+/* =====================================================================
+   МУЛЬТФИЛЬМЫ УЧЕНИКОВ: витрина на сайте.
+   Меняйте только текст в кавычках. Вёрстку править не нужно.
+     file   - видео, положите файл в папку video
+     poster - обложка (кадр из фильма), тоже в папке video
+     title  - название фильма
+     author - имя и возраст автора, например "Миша, 11 лет"
+     about  - одна строка, о чём фильм
+   Пока файла видео нет, карточка показывает обложку, а если нет
+   и обложки, заглушку «Скоро премьера». Пустые строки не показываются.
+   ===================================================================== */
+var FILMS = [
+  { file: "video/film-1.mp4", poster: "video/poster-1.jpg", title: "", author: "", about: "" },
+  { file: "video/film-2.mp4", poster: "video/poster-2.jpg", title: "", author: "", about: "" },
+  { file: "video/film-3.mp4", poster: "video/poster-3.jpg", title: "", author: "", about: "" }
+];
+
 (function () {
   'use strict';
 
@@ -50,6 +68,9 @@
   }
 
   var PRICE = '';
+  var COURSE = clean(C.courseName);
+  var COURSE_Q = COURSE ? ' «' + COURSE + '»' : ' мультфильмов';      // «курс «Название»» или «курс мультфильмов»
+  var LESSONS = parseInt(C.lessonsCount, 10) || 0;
 
   /* ---------- Статистика: цели Яндекс Метрики ---------- */
   var metrikaId = clean(C.metrikaId).replace(/\D/g, '');
@@ -101,7 +122,7 @@
     var start = parseDate(C.startDate);
     var url = clean(C.siteUrl);
     if (!url) { try { if (window.self === window.top) url = location.href.split('#')[0]; } catch (e) { url = ''; } }
-    return 'Посмотри курс для ребёнка: «Нейрокоманда». 8 живых онлайн-занятий в группе до 6 детей. Ребёнок сам создаёт трёх ИИ-помощников и учится проверять нейросеть, а не списывать у неё.'
+    return 'Посмотри курс для ребёнка' + (COURSE ? ': «' + COURSE + '»' : '') + '. Дети 9-14 лет создают свои мультфильмы с помощью ИИ. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
       + (start ? ' Старт ' + dayMonth(start) + '.' : '')
       + (PRICE ? ' Цена ' + PRICE + '.' : '')
       + ' Если после первого занятия не понравится, деньги возвращают.'
@@ -130,6 +151,16 @@
 
   /* ---------- Тексты из config ---------- */
   function fillBasics() {
+    if (COURSE) $$('[data-course-name]').forEach(function (n) { n.textContent = COURSE; });
+    if (LESSONS) $$('[data-lessons-line]').forEach(function (n) {
+      n.textContent = LESSONS + ' ' + plural(LESSONS, 'живое занятие', 'живых занятия', 'живых занятий') + ' по 60 минут';
+    });
+
+    // Новогоднее оформление (снег, шапки, ёлка) остаётся, только если старт до 31 декабря.
+    var startDay = parseDate(C.startDate);
+    var xmas = !!startDay && startDay.getMonth() === 11;
+    doc.documentElement.classList.toggle('no-xmas', !xmas);
+
     var name = clean(C.authorName);
     $$('[data-author-name]').forEach(function (n) { if (name) n.textContent = name; });
     var firstName = name.split(' ')[0];
@@ -171,14 +202,15 @@
     $$('[data-price-first]').forEach(function (n) { n.textContent = first; });
     $$('[data-price-regular]').forEach(function (n) { n.textContent = regular; show(n, !!regular && regular !== first); });
     $$('[data-price-rub]').forEach(function (n) { n.textContent = alt; show(n, !!alt); });
+    $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены пока нет: место под неё не показываем
 
     // Цена одного занятия: считается сама из цены первой группы.
     var m = /^([^\d]*)([\d\s.,]+)(.*)$/.exec(first);
     var per = $('#perLesson');
-    if (m && per) {
+    if (m && per && LESSONS) {
       var num = parseFloat(m[2].replace(/\s/g, '').replace(',', '.'));
       if (num > 0) {
-        var one = Math.round(num / 8 * 10) / 10;
+        var one = Math.round(num / LESSONS * 10) / 10;
         var pre = m[1].trim(), unit = m[3].trim();
         var oneText = one >= 1000 ? String(Math.round(one)).replace(/\B(?=(\d{3})+$)/g, ' ') : String(one).replace('.', ',');
         per.textContent = 'это ' + (pre ? pre + ' ' : '') + oneText + (unit ? ' ' + unit : '') + ' за живое занятие в мини-группе';
@@ -199,66 +231,6 @@
       line.textContent = 'Расписание: ' + sched + (tz ? ', ' + tz : '') + '.';
       show(line, true);
     }
-  }
-
-  /* ---------- Программа: даты занятий ---------- */
-  function fillProgram() {
-    var start = parseDate(C.startDate);
-    var slots = $$('[data-lesson]');
-    if (!start || !slots.length) return;
-
-    var days = (Array.isArray(C.lessonWeekdays) ? C.lessonWeekdays : [])
-      .map(function (n) { return (+n) % 7; })            // 7 (воскресенье) превращается в 0
-      .filter(function (n) { return n >= 0 && n <= 6; });
-
-    var dates = [start];
-    if (days.length) {
-      var d = new Date(start);
-      var guard = 0;
-      while (dates.length < slots.length && guard++ < 120) {
-        d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-        if (days.indexOf(d.getDay()) !== -1) dates.push(d);
-      }
-    }
-    slots.forEach(function (slot, i) {
-      if (dates[i]) slot.textContent = dayMonth(dates[i]) + ', ' + WEEKDAYS[dates[i].getDay()];
-    });
-    show($('#programNote'), !days.length);
-  }
-
-  /* ---------- Обратный отсчёт ---------- */
-  function initCountdown() {
-    var box = $('#countdown');
-    var date = clean(C.startDate);
-    if (!box || !parseDate(date)) return;
-    var time = /^\d{1,2}:\d{2}$/.test(clean(C.startTime)) ? clean(C.startTime) : '00:00';
-    if (time.length === 4) time = '0' + time;
-    var offset = /^[+-]\d{2}:\d{2}$/.test(clean(C.utcOffset)) ? clean(C.utcOffset) : '+03:00';
-    var target = new Date(date + 'T' + time + ':00' + offset).getTime();
-    if (isNaN(target)) return;
-
-    var ids = { d: $('#cdD'), h: $('#cdH'), m: $('#cdM') };
-    var labels = { d: $('#cdDl'), h: $('#cdHl'), m: $('#cdMl') };
-    var timer;
-
-    function tick() {
-      var left = target - Date.now();
-      if (left <= 0) {
-        $('#countdownTitle').textContent = 'Первая группа уже стартовала. Напишите нам, подскажем ближайшую дату.';
-        show(box.querySelector('.countdown__row'), false);
-        clearInterval(timer);
-        return;
-      }
-      var s = Math.floor(left / 1000);
-      var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-      ids.d.textContent = v.d; ids.h.textContent = v.h; ids.m.textContent = v.m;
-      labels.d.textContent = plural(v.d, 'день', 'дня', 'дней');
-      labels.h.textContent = plural(v.h, 'час', 'часа', 'часов');
-      labels.m.textContent = plural(v.m, 'минута', 'минуты', 'минут');
-    }
-    show(box, true);
-    tick();
-    timer = setInterval(tick, 15000);     // секунды не показываем: тикающие цифры отвлекают от чтения
   }
 
   /* ---------- Места ---------- */
@@ -296,25 +268,6 @@
     if (count && cta) { cta.className = 'btn btn--ghost btn--big'; cta.textContent = 'Сначала оставить заявку'; }
   }
 
-  /* ---------- Что будет с подарком к лету ---------- */
-  function fillGifts() {
-    var list = (Array.isArray(C.gifts) ? C.gifts : []).filter(function (g) { return g && clean(g.title); });
-    if (!list.length) return;
-    var box = $('#giftsTable');
-    function row(g, cls) {
-      var r = el('div', 'grow' + (cls ? ' ' + cls : ''));
-      r.setAttribute('role', 'row');
-      var name = el('span', 'grow__name', clean(g.title)); name.setAttribute('role', 'cell');
-      var jan = el('span', 'grow__cell', clean(g.january)); jan.setAttribute('role', 'cell'); jan.setAttribute('data-label', 'В январе');
-      var jun = el('span', 'grow__cell', clean(g.june)); jun.setAttribute('role', 'cell'); jun.setAttribute('data-label', 'К июню');
-      r.appendChild(name); r.appendChild(jan); r.appendChild(jun);
-      box.appendChild(r);
-    }
-    list.forEach(function (g) { row(g); });
-    if (C.giftCourse && clean(C.giftCourse.title)) row(C.giftCourse, 'grow--course');
-    show($('#gifts'), true);
-  }
-
   /* ---------- Отзывы, вопросы ---------- */
   function fillReviews() {
     var list = (Array.isArray(C.reviews) ? C.reviews : []).filter(function (r) { return r && clean(r.text); });
@@ -333,21 +286,78 @@
     show($('#reviews'), true);
   }
 
-  function fillFaq() {
-    var list = (Array.isArray(C.faq) ? C.faq : []).filter(function (f) { return f && clean(f.q) && clean(f.a); });
-    if (!list.length) return;
-    var box = $('#faqList');
+  /* ---------- Витрина: мультфильмы учеников ---------- */
+  function fillFilms() {
+    var box = $('#filmsList');
+    var list = (typeof FILMS !== 'undefined' && Array.isArray(FILMS)) ? FILMS : [];
+    if (!box || !list.length) { show($('#films'), false); return; }
+    var players = [];
+
     list.forEach(function (f) {
-      var d = el('details');
-      d.appendChild(el('summary', '', clean(f.q)));
-      d.appendChild(el('p', '', clean(f.a)));
-      box.appendChild(d);
+      var file = safeUrl(f && f.file), poster = safeUrl(f && f.poster);
+      var card = el('article', 'film reveal');
+      var screen = el('div', 'film__screen');
+      var soon = el('p', 'film__soon', 'Скоро премьера');
+      screen.appendChild(soon);
+      card.appendChild(screen);
+
+      var title = clean(f && f.title), author = clean(f && f.author), about = clean(f && f.about);
+      if (title || author || about) {
+        var info = el('div', 'film__info');
+        if (title) info.appendChild(el('h3', '', title));
+        if (author) info.appendChild(el('p', 'film__author', author));
+        if (about) info.appendChild(el('p', 'film__about', about));
+        card.appendChild(info);
+      }
+      box.appendChild(card);
+
+      // Обложка: появляется, только если файл действительно открылся.
+      if (poster) {
+        var img = el('img', 'film__poster');
+        img.alt = title ? 'Кадр из мультфильма «' + title + '»' : '';
+        img.hidden = true;
+        img.addEventListener('load', function () {
+          img.hidden = false; screen.classList.add('has-poster');
+          var v = screen.querySelector('video'); if (v) v.poster = poster;
+        });
+        img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+        screen.insertBefore(img, screen.firstChild);
+        img.src = poster;
+      }
+      if (!file || !window.fetch) return;
+
+      // Видео: кнопка «пуск» появляется, только если файл лежит на месте. Само видео до нажатия не грузится.
+      fetch(file, { method: 'HEAD' }).then(function (r) {
+        if (!r.ok) return;
+        var video = doc.createElement('video');
+        video.preload = 'none';
+        video.setAttribute('playsinline', '');
+        if (poster && screen.classList.contains('has-poster')) video.poster = poster;
+        video.src = file;
+        video.hidden = true;
+        var play = el('button', 'film__play');
+        play.type = 'button';
+        play.setAttribute('aria-label', 'Смотреть мультфильм' + (title ? ' «' + title + '»' : ''));
+        play.setAttribute('data-goal', 'film_play');
+        play.addEventListener('click', function () {
+          players.forEach(function (v) { if (v !== video) v.pause(); });
+          show(video, true); show(play, false);
+          video.controls = true;
+          video.muted = false;                       // со звуком: запуск идёт по нажатию зрителя
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { /* зритель нажмёт «пуск» в плеере */ });
+        });
+        video.addEventListener('play', function () { players.forEach(function (v) { if (v !== video) v.pause(); }); });
+        players.push(video);
+        screen.appendChild(video);
+        screen.appendChild(play);
+        screen.classList.add('has-video');
+      }).catch(function () { /* файла пока нет: остаётся обложка или заглушка */ });
     });
-    show($('#faq'), true);
   }
 
   /* ---------- Контакты и реквизиты ---------- */
-  var HELLO = 'Здравствуйте! Хочу узнать о курсе «Нейрокоманда».';
+  var HELLO = 'Здравствуйте! Хочу узнать о курсе' + COURSE_Q + '.';
 
   function telegramUrl(text) {
     var base = safeUrl(C.telegramLink);
@@ -509,7 +519,7 @@
       }
 
       var age = picked('age'), time = picked('time'), channel = picked('channel'), q = f.question.value.trim();
-      var lines = ['Заявка на курс «Нейрокоманда»', 'Имя родителя: ' + name, 'Контакт: ' + contact];
+      var lines = ['Заявка на курс' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
       if (channel) lines.push('Удобнее ответить: ' + channel);
       if (age) lines.push('Возраст ребёнка: ' + age);
       if (time) lines.push('Удобное время: ' + time);
@@ -521,7 +531,7 @@
       var endpoint = clean(C.leadEndpoint);
 
       if (/^https:\/\//i.test(endpoint)) {
-        var payload = { subject: 'Заявка: курс «Нейрокоманда»', name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
+        var payload = { subject: 'Заявка: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
         if (clean(C.leadAccessKey)) payload.access_key = clean(C.leadAccessKey);
         btn.disabled = true;
         say('Отправляем…', false);
@@ -594,7 +604,7 @@
   /* ---------- Снег: сверкающие снежинки ---------- */
   function initSnow() {
     var canvas = $('#snow'), btn = $('#snowToggle');
-    if (!canvas || !canvas.getContext) { show(btn, false); return; }
+    if (!canvas || !canvas.getContext || doc.documentElement.classList.contains('no-xmas')) { show(btn, false); show(canvas, false); return; }
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, dpr = 1, flakes = [], raf = 0, on = false, last = 0;
 
@@ -699,163 +709,6 @@
     set(pref ? pref === 'on' : !reduceMotion);     // при «меньше движения» снег по умолчанию выключен
   }
 
-  /* ---------- Живой чат на первом экране ---------- */
-  function initHeroChat() {
-    var chat = $('#heroChat');
-    if (!chat) return;
-    var steps = $$('#heroChat [data-step]');
-    var typed = chat.querySelector('[data-type]');
-    var full = typed ? typed.textContent : '';
-    var timers = [];
-    var playing = false;
-
-    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-    function reset() {
-      timers.forEach(clearTimeout); timers = [];
-      steps.forEach(function (s) { s.classList.remove('is-shown'); });
-    }
-    function showAll() {
-      if (typed) typed.textContent = full;
-      steps.forEach(function (s) { s.classList.add('is-shown'); });
-    }
-
-    function play() {
-      reset();
-      if (reduceMotion || !typed) { showAll(); return; }
-      playing = true;
-      // Текст печатается по букве, но место под него занято заранее: блок не прыгает.
-      typed.textContent = '';
-      var done = el('span'), rest = el('span', 'type-rest', full);
-      typed.appendChild(done); typed.appendChild(rest);
-      done.className = 'type-caret';
-      steps[0].classList.add('is-shown');
-      var i = 0;
-      (function type() {
-        i++;
-        done.textContent = full.slice(0, i);
-        rest.textContent = full.slice(i);
-        if (i < full.length) later(type, full.charAt(i - 1) === '.' ? 260 : 24);
-        else {
-          done.className = '';
-          var t = 500;
-          steps.slice(1).forEach(function (s, n) {
-            later(function () { s.classList.add('is-shown'); if (n === steps.length - 2) playing = false; }, t);
-            t += 1500;
-          });
-        }
-      })();
-    }
-
-    var replay = $('#chatReplay');
-    if (replay) replay.addEventListener('click', play);
-
-    if (!('IntersectionObserver' in window)) { showAll(); return; }
-    var io = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting && !playing) { play(); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(chat);
-  }
-
-  /* ---------- Игра «Поймайте нейросеть на ошибке» ---------- */
-  function initCatch() {
-    var game = $('#catchGame'), result = $('#catchResult');
-    if (!game || !result) return;
-    var solved = false;
-    $$('#catchGame .catch__msg').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (solved) return;
-        result.textContent = '';
-        if (btn.hasAttribute('data-bad')) {
-          solved = true;
-          btn.classList.add('is-caught');
-          $$('#catchGame .catch__msg').forEach(function (b) { if (b !== btn) b.classList.add('is-fine'); b.disabled = b !== btn; });
-          result.className = 'catch__result';
-          result.appendChild(el('b', '', 'Поймали!'));
-          result.appendChild(doc.createTextNode('2/5 меньше половины. А мы к половине ещё прибавили треть, так что ответ не может быть меньше. Правильно: 5/6. Именно так рассуждают дети на третьем занятии. Привычка усомниться в уверенном ответе пригодится им и через двадцать лет.'));
-          var go = el('a', 'btn btn--primary catch__cta', 'Хочу, чтобы мой ребёнок так умел');
-          go.href = '#signup'; go.setAttribute('data-goal', 'cta_catch');
-          track('catch_solved');
-          result.appendChild(go);
-        } else {
-          btn.classList.remove('is-miss');
-          void btn.offsetWidth;                  // перезапуск анимации
-          btn.classList.add('is-miss');
-          result.className = 'catch__result is-hint';
-          result.appendChild(doc.createTextNode('Здесь всё верно. Попробуйте ещё раз: подсказка спрятана в сообщении про пиццу.'));
-        }
-        show(result, true);
-      });
-    });
-  }
-
-  /* ---------- Конструктор помощника ---------- */
-  var ROLES = {
-    tutor:  'Ты мой репетитор по математике. Объясняй дроби на простых примерах и проверяй, понял ли я.',
-    arguer: 'Ты спорщик. Вежливо возражай на любое моё утверждение, чтобы я учился подбирать доводы.',
-    gm:     'Ты мастер игры. Веди текстовое приключение, где сюжет зависит от моих решений.',
-    coach:  'Ты тренер выступлений. Слушай мой доклад и задавай вопросы, которые могут задать в классе.'
-  };
-  var TONES = {
-    calm:   'Говори спокойно и коротко.',
-    fun:    'Шути, но по делу.',
-    pirate: 'Говори как пират.'
-  };
-  var REPLIES = {
-    tutor: {
-      calm:   'Начнём с простого. Яблоко разрезали на 4 равные части, ты съел одну. Какую часть яблока ты съел?',
-      fun:    'Дроби нужны, чтобы при делёжке пиццы тебе не достался самый маленький кусок. Пиццу разрезали на 4 части, ты съел одну. Сколько это от всей пиццы?',
-      pirate: 'Йо-хо-хо! Сундук золота делим на четверых, юнга. Какая часть сундука твоя?'
-    },
-    arguer: {
-      calm:   'Допустим, ты говоришь: «Собаки лучше кошек». Возражу: кошку не нужно выгуливать в мороз. Какой у тебя довод?',
-      fun:    'Собаки лучше кошек? Ха! Кошка хотя бы не съест твою домашку. Хотя стоп, это довод за собаку. Твой ход!',
-      pirate: 'Тысяча чертей! Говоришь, собаки лучше кошек? На корабле мышей ловит кошка, а не пёс. Чем ответишь, юнга?'
-    },
-    gm: {
-      calm:   'Ты стоишь у входа в заброшенную обсерваторию. Дверь приоткрыта, внутри мигает свет. Войдёшь или обойдёшь здание?',
-      fun:    'Ты у входа в заброшенную обсерваторию. Дверь скрипит так, будто её не смазывали со времён динозавров. Войдёшь или сначала вежливо постучишь?',
-      pirate: 'Разрази меня гром! Перед тобой остров с заброшенным маяком, в окне мигает свет. Высаживаемся или обходим на шлюпке?'
-    },
-    coach: {
-      calm:   'Я послушал твой доклад о вулканах. Вопрос из класса: почему вулканы есть не везде? Как ответишь?',
-      fun:    'Доклад о вулканах огонь, в прямом смысле. Но с задней парты уже тянут руку: «А почему вулканы есть не везде?» Что скажешь?',
-      pirate: 'Славный доклад о вулканах, юнга! Но команда спрашивает: почему вулканы есть не на каждом острове? Отвечай, не робей!'
-    }
-  };
-
-  function initBuilder() {
-    var box = $('#builder');
-    if (!box) return;
-    var state = { role: 'tutor', tone: 'calm' };
-    var rule = $('#builderRule'), reply = $('#builderReply'), bot = $('#builderBot');
-    var timer;
-
-    function render(animate) {
-      rule.textContent = ROLES[state.role] + ' ' + TONES[state.tone];
-      clearTimeout(timer);
-      if (!animate || reduceMotion) { reply.textContent = REPLIES[state.role][state.tone]; return; }
-      reply.textContent = '…';
-      timer = setTimeout(function () {
-        reply.textContent = REPLIES[state.role][state.tone];
-        bot.classList.remove('is-new'); void bot.offsetWidth; bot.classList.add('is-new');
-      }, 450);
-    }
-
-    $$('#builder .chips').forEach(function (group) {
-      var key = group.getAttribute('data-group');
-      var chips = Array.prototype.slice.call(group.querySelectorAll('.chip'));
-      chips.forEach(function (chip) {
-        chip.setAttribute('aria-pressed', chip.classList.contains('is-on') ? 'true' : 'false');
-        chip.addEventListener('click', function () {
-          chips.forEach(function (c) { c.classList.toggle('is-on', c === chip); c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-          state[key] = chip.getAttribute('data-v');
-          render(true);
-        });
-      });
-    });
-    render(false);
-  }
-
   /* ---------- Прокрутка: прогресс, шапка, появление блоков, кнопка ---------- */
   function initScroll() {
     var bar = $('#progressBar'), header = $('#header');
@@ -902,15 +755,6 @@
     }
   }
 
-  /* ---------- Программа на телефоне: занятия раскрываются по нажатию ---------- */
-  function initSteps() {
-    var steps = $$('#programList .step');
-    steps.forEach(function (step, i) {
-      if (i === 0) step.classList.add('is-open');
-      step.addEventListener('click', function () { step.classList.toggle('is-open'); });
-    });
-  }
-
   /* ---------- Пока родитель заполняет форму, снег не мешает ---------- */
   function initCalmForm() {
     var form = $('#leadForm'), signup = $('#signup');
@@ -926,24 +770,17 @@
   /* ---------- Запуск ---------- */
   initMetrika();
   fillBasics();
-  fillProgram();
   fillSeats();
   fillPayments();
-  fillGifts();
   fillReviews();
-  fillFaq();
+  fillFilms();
   fillContacts();
   fillLegal();
   fillUrgency();
   $$('[data-share]').forEach(bindShare);
-  initCountdown();
   initForm();
   initVideo();
-  initHeroChat();
-  initCatch();
-  initBuilder();
   initSnow();
   initScroll();
-  initSteps();
   initCalmForm();
 })();
