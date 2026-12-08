@@ -63,6 +63,7 @@
     </a>
     <nav class="header__nav" aria-label="Разделы">
       <a href="#films">Мультфильмы</a>
+      <a href="#gift">Подарок</a>
       <a href="#format">Формат</a>
       <a href="#author">Кто ведёт</a>
       <a href="#price">Цена</a>
@@ -78,15 +79,15 @@
 <section class="hero" data-section="hero">
   <div class="container hero__grid hero__grid--plain">
     <div class="hero__text">
-      <p class="pill"><span class="pill__dot"></span>Онлайн-курс для детей 9-14 лет<span data-start-wrap> · старт <span data-start-date></span></span></p>
+      <p class="pill"><span class="pill__dot"></span>Онлайн-курс для детей 9-14 лет<span data-start-wrap> · старт <span data-start-date>12 декабря</span></span> · подарок на Новый год</p>
       <h1>Ребёнок снимает свой <mark>мультфильм</mark> и учится думать, говорить и&nbsp;договариваться</h1>
-      <p class="hero__sub">Курс, на который не нужно заставлять идти.</p>
+      <p class="hero__sub">Курс, на который, возможно, впервые не придётся уговаривать. 6 живых занятий, и в конце у ребёнка свой мультфильм с его именем в титрах.</p>
 
       <div class="hero__cta">
         <a class="btn btn--primary btn--big" href="#signup" id="heroCta" data-goal="cta_hero">Занять место</a>
         <a class="btn btn--ghost btn--big" href="#films" data-goal="cta_films">Смотреть, что создаёт ИИ</a>
       </div>
-      <p class="hero__price"><span data-price-wrap><b data-price-first></b> <s class="old-price" data-price-regular></s> за весь курс. </span>Заявка ещё не оплата: сначала ответим на ваши вопросы.</p>
+      <p class="hero__price"><span data-price-wrap><b data-price-first>5000 ₽</b> за весь курс: 6 занятий по 60 минут. </span>Заявка ещё не оплата: сначала ответим на ваши вопросы.</p>
     </div>
 
     <!-- 3D-объект: вращающийся куб на орбитах. Только украшение. -->
@@ -107,8 +108,9 @@
         <li>без программирования</li>
       </ul>
       <a class="hero__trust" href="#author">
-        <span class="hero__ava"><img data-author-photo alt="" width="44" height="44" hidden><i data-author-mono aria-hidden="true">Л</i></span>
-        <span>Все занятия ведёт лично <b data-author-name>Лилия</b>. 9&nbsp;лет руководит онлайн-центром «Перезагрузка».</span>
+        <!-- Круглое фото появится само, когда в папке assets будет файл lilia-avatar.jpg -->
+        <span class="hero__ava" data-media-box hidden><img data-src="assets/lilia-avatar.jpg" alt="" width="44" height="44" hidden></span>
+        <span>Все занятия ведёт автор курса <b data-author-name>Лилия Пошивайлова</b>, педагог и руководитель центра «Перезагрузка»</span>
       </a>
     </div>
   </div>
@@ -122,7 +124,7 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow"><b></b> Создано нейросетью</p>
-        <h2>Такие работы сможет научиться создавать <mark>ваш ребёнок</mark></h2>
+        <h2>Такие сцены <mark>ваш ребёнок</mark> научится создавать сам</h2>
       </div>
     </div>
     <p class="lead">Все ролики ниже нарисовал ИИ по текстовому описанию. На курсе ребёнок придумывает героя и сюжет, а потом собирает из таких сцен свой мультфильм.</p>
@@ -133,6 +135,12 @@
     <p class="reel__label reel__label--long">Эпизоды <span>10-15 секунд</span></p>
   </div>
   <div class="reel__row" id="reelLong"></div>
+  <div class="container">
+    <p class="reel__note">Это примеры того, что умеет нейросеть.</p>
+    <!-- Включить, когда в блоке «Мама и дочка» появится мультфильм Зары:
+    <p class="reel__note">Ниже мультфильм, который сняла девятилетняя Зара.</p>
+    -->
+  </div>
 
   <div class="container" id="filmsWrap" hidden>
     <h3 class="path__title films__title">Мультфильмы наших учеников</h3>
@@ -140,7 +148,33 @@
   </div>
 </section>
 
-<!-- ============ 3. ПОЧЕМУ МУЛЬТФИЛЬМ ============ -->
+<!-- ============ 3. МАМА И ДОЧКА ДЕЛАЮТ МУЛЬТФИЛЬМ ============ -->
+<!-- Фото и видео появляются сами, когда файлы лежат в папке assets:
+     lilia-zara.jpg, zara-process.mp4, zara-cartoon.mp4. Пока файлов нет, блок текстовый. -->
+<section class="section section--tint" data-section="story" id="story">
+  <div class="container">
+    <div class="story" data-media-flag="has-media">
+      <div class="story__text">
+        <p class="eyebrow"><b></b> Мама и дочка</p>
+        <h2>Сначала я проверила этот курс на собственной дочери</h2>
+        <p>Меня зовут Лилия, я автор курса и мама Зары, ей 9 лет. Мультфильмы мы начали делать дома, и сначала это была просто игра на вечер.</p>
+        <p>Зара придумывает героя и рассказывает, что с ним случится. Я не делаю работу за неё, я задаю вопросы: почему герой так поступил, что было до этого, как зритель поймёт, что ему страшно. Картинку рисует нейросеть, но только по её описанию. Если описание неточное, получается не то, и Зара сама ищет, что поправить.</p>
+        <p>Так Зара сделала свой первый мультфильм.</p>
+        <p>На курсе я делаю с группой то же, что дома с дочкой. Ребёнок придумывает, я помогаю вопросами, и рядом есть ровесники, которым можно показать фильм.</p>
+        <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_story">Хочу, чтобы мой ребёнок попробовал</a>
+      </div>
+      <div class="story__media" data-media-box hidden>
+        <img class="story__photo" data-src="assets/lilia-zara.jpg" alt="Лилия и Зара делают мультфильм за ноутбуком" hidden>
+        <figure class="story__video" data-video="assets/zara-process.mp4" hidden></figure>
+        <figure class="story__video" data-video="assets/zara-cartoon.mp4" hidden>
+          <figcaption>Мультфильм Зары, 9 лет. Герой и сюжет её. Нейросеть рисовала по её описанию, мама помогала с монтажом.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. ЗАЧЕМ ЭТО РЕБЁНКУ ============ -->
 <section class="section" data-section="why" id="why">
   <div class="container">
     <div class="sec-head">
@@ -149,7 +183,7 @@
         <h2>Почему мультфильм</h2>
       </div>
     </div>
-    <p class="lead">Ребёнок не учится тому, что ему скучно. Свой мультфильм он хочет доделать сам, поэтому вам не придётся его заставлять. А чтобы фильм получился, ему придётся думать, говорить и договариваться.</p>
+    <p class="lead">Когда ребёнку интересно, он учится без напоминаний. Фильм хочется доделать, поэтому уговаривать обычно не приходится. А чтобы фильм получился, ему придётся думать, говорить и договариваться.</p>
     <p class="lead">Мы не просто учим делать мультфильмы с помощью ИИ. Мультфильм для нас способ развить три навыка.</p>
 
     <div class="helpers">
@@ -178,11 +212,60 @@
         <p>Он спорит по делу и слышит возражение.</p>
       </article>
     </div>
-    <p class="lead lead--strong">Это не ещё один репетитор, после которого портится настроение. Это занятие, на которое ребёнок идёт сам.</p>
+    <p class="lead lead--strong">Этот курс задуман как необычный опыт. Возможно, вам впервые не придётся напоминать о занятии и уговаривать сесть за компьютер. Мы строим уроки так, чтобы ребёнок сам ждал следующей встречи и шёл на неё с горящими глазами: ему важно узнать, что станет с его героем. А если после первого занятия этого не случится, мы вернём всю сумму.</p>
   </div>
 </section>
 
-<!-- ============ 4. СТРАХИ РОДИТЕЛЕЙ ============ -->
+<!-- ============ 5. ПОДАРОК НА НОВЫЙ ГОД ============ -->
+<section class="section" data-section="gift" id="gift">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Подарок</p>
+        <h2>Что подарить на Новый год, чтобы радость не закончилась в январе</h2>
+      </div>
+    </div>
+    <p class="lead">Мы сравнили привычные подарки с курсом. Курс не заменяет подарок под ёлкой, он его дополняет.</p>
+
+    <table class="gift">
+      <thead>
+        <tr>
+          <th scope="col">Привычный подарок</th>
+          <th scope="col">Что обычно происходит</th>
+          <th scope="col" class="gift__course">Что даёт курс мультфильмов</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="reveal">
+            <th scope="row" data-label="Привычный подарок">Гаджеты: смартфон, планшет, ноутбук, наушники, умные часы</th>
+            <td data-label="Что обычно происходит">Новый экран радует сильно. Только открыты на нём чаще всего те же короткие ролики, что и на старом.</td>
+            <td class="gift__course" data-label="Что даёт курс мультфильмов">Ребёнок оказывается по другую сторону экрана: он сам придумывает и создаёт то, что смотрят другие. Если гаджет уже куплен, курс покажет, что на нём можно делать кроме просмотра.</td>
+          </tr>
+          <tr class="reveal">
+            <th scope="row" data-label="Привычный подарок">Игры: приставка, новые игры, игровые подписки</th>
+            <td data-label="Что обычно происходит">Игра увлекает, потому что результат виден сразу. Когда она пройдена, на руках ничего не остаётся.</td>
+            <td class="gift__course" data-label="Что даёт курс мультфильмов">Тот же азарт: придумал сцену и через несколько минут увидел её на экране. Только в конце у ребёнка собственный фильм, который можно показать бабушке и друзьям.</td>
+          </tr>
+          <tr class="reveal">
+            <th scope="row" data-label="Привычный подарок">Вещи и игрушки: фигурки, куклы, самокат, гироскутер</th>
+            <td data-label="Что обычно происходит">Игрушка любима в январе, а к лету часто лежит в коробке. Самокат зимой ждёт тепла в коридоре.</td>
+            <td class="gift__course" data-label="Что даёт курс мультфильмов">Курс начинается <span data-start-date>12 декабря</span>, ждать весны не нужно. Мультфильм с именем ребёнка в титрах остаётся в семейном архиве.</td>
+          </tr>
+          <tr class="reveal">
+            <th scope="row" data-label="Привычный подарок">Деньги и сертификаты: конверт, подарочная карта</th>
+            <td data-label="Что обычно происходит">Это удобно, но через месяц трудно вспомнить, на что ушли деньги.</td>
+            <td class="gift__course" data-label="Что даёт курс мультфильмов">Ребёнок запоминает не сумму, а то, что он сделал сам. Премьеру фильма смотрит вся семья.</td>
+          </tr>
+      </tbody>
+    </table>
+
+    <div class="gift__cta">
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_gift">Подарить курс ребёнку</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. СТРАХИ РОДИТЕЛЕЙ ============ -->
 <section class="section section--tint" data-section="fears" id="fears">
   <div class="container">
     <div class="sec-head">
@@ -204,13 +287,21 @@
       </article>
       <article class="fear reveal">
         <p class="fear__q">«Бросит через неделю»</p>
-        <p>Если первое занятие не понравится, вернём всю сумму.</p>
+        <p>Курс короткий: всего 6 занятий. На каждом ребёнок заканчивает видимую часть фильма, а впереди его ждёт премьера для семьи. Бросать на середине обидно ему самому. Если первое занятие не понравится, вернём всю сумму.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Ему 9, а в группе будут подростки?»</p>
+        <p>Группы собираем по возрасту и навыкам, поэтому ребёнок занимается с ровесниками своего уровня.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Это безопасно?»</p>
+        <p>Педагог видит всё, что создаёт каждый ребёнок, и ведёт группу от первой до последней минуты. От семьи нужен только компьютер или планшет, всё остальное мы настроим и объясним сами.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ 5. ФОРМАТ ============ -->
+<!-- ============ 7. ФОРМАТ ============ -->
 <section class="section" data-section="format" id="format">
   <div class="container">
     <div class="sec-head">
@@ -225,19 +316,15 @@
       <div class="pcard reveal">
         <h3>На занятиях</h3>
         <ul class="ticks">
-          <li data-lessons-line>Занятия по 60 минут</li>
-          <li>Группа до 6 детей одного возраста</li>
-          <li>Две личные записки педагога родителю</li>
+          <li>6 занятий по 60 минут, старт <span data-start-date>12 декабря</span>. Группа до 6 детей, собираем по возрасту и навыкам. Расписание согласуем с каждой группой отдельно.</li>
+          <li>Два личных письма от педагога: что у ребёнка получается и на что обратить внимание дома</li>
           <li>В конце премьера: ребёнок показывает свой фильм семье и отвечает на вопросы</li>
         </ul>
         <p class="pcard__note" id="scheduleLine" hidden></p>
       </div>
       <div class="pcard reveal">
         <h3>Что нужно от семьи</h3>
-        <ul class="ticks">
-          <li>Компьютер или планшет</li>
-          <li>Всё нужное для работы дадим, программировать не нужно</li>
-        </ul>
+        <p class="pcard__accent">Нужен только компьютер или планшет с интернетом. Программировать не нужно, опыт работы с нейросетями не нужен.</p>
       </div>
     </div>
 
@@ -259,26 +346,40 @@
   </div>
 </section>
 
-<!-- ============ О ВЕДУЩЕЙ (без изменений) ============ -->
+<!-- ============ 8. КТО ПРИДУМАЛ КУРС И КТО ВЕДЁТ ЗАНЯТИЯ ============ -->
+<!-- Портрет появится сам, когда в папке assets будет файл lilia-portrait.jpg -->
 <section class="section section--tint" data-section="author" id="author">
   <div class="container">
-    <div class="author reveal">
-      <div class="author__pic">
-        <img class="author__photo" id="authorPhoto" alt="Автор курса" width="480" height="480" loading="lazy" hidden>
-        <span class="author__mono" id="authorMono" aria-hidden="true">Л</span>
-        <svg class="hat hat--author" aria-hidden="true"><use href="#santaHat"/></svg>
-        <div class="bubble-slot" data-bubble="author"></div>
-      </div>
+    <div class="sec-head">
       <div>
-        <p class="eyebrow"><b></b> Кто ведёт занятия</p>
-        <h2 data-author-name>Лилия</h2>
-        <p class="author__note" id="authorNote" hidden></p>
-        <ul class="author__lines">
-          <li><b>Ведёт все занятия лично.</b> Ребёнка не передают «методистам» и «кураторам».</li>
-          <li><b>9 лет</b> руководит онлайн-центром подготовки к экзаменам.</li>
-          <li>Исследует, как ИИ помогает развивать мышление школьников.</li>
-        </ul>
-        <p class="author__more" id="centerLine" hidden><a id="centerLink" href="#" target="_blank" rel="noopener">Сайт центра «Перезагрузка» ↗</a></p>
+        <p class="eyebrow"><b></b> Кто ведёт</p>
+        <h2>Кто придумал курс и кто ведёт занятия</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="author"></div>
+    </div>
+    <p class="lead">Это один человек. Автор курса сама работает с каждой группой.</p>
+
+    <div class="author reveal" data-media-flag="has-pic">
+      <div class="author__pic" data-media-box hidden>
+        <img class="author__photo" data-src="assets/lilia-portrait.jpg" alt="Лилия Пошивайлова, автор и педагог курса" width="480" height="480" hidden>
+        <svg class="hat hat--author" aria-hidden="true"><use href="#santaHat"/></svg>
+      </div>
+      <div class="author__body">
+        <h3 class="author__name" data-author-name>Лилия Пошивайлова</h3>
+        <p class="author__role">Педагог, аспирант Курганского государственного университета, основатель образовательного центра «Перезагрузка»</p>
+        <div class="author__cols">
+          <div class="author__text">
+            <p>9 лет назад я с нуля создала онлайн-центр «Перезагрузка» и руковожу им до сих пор. Мы готовим школьников к ОГЭ и ЕГЭ, и за эти годы у нас училось более 2000 детей.</p>
+            <p>За это время я много раз видела одно и то же: ребёнок знает предмет, но не может выстроить мысль и объяснить её другому. Мультфильм оказался способом тренировать именно это, потому что без понятного сюжета фильм просто не получается.</p>
+            <p>Сейчас я пишу научную работу о том, как искусственный интеллект помогает школьникам учиться. Курс вырос из этого исследования и из домашних занятий с дочкой.</p>
+          </div>
+          <ul class="author__lines">
+            <li>9 лет руководит образовательным центром, созданным с нуля</li>
+            <li>Более 2000 учеников за это время</li>
+            <li>Победитель конкурса Фонда президентских грантов, 2019 год</li>
+          </ul>
+        </div>
+        <p class="author__last">Все занятия веду я сама, от первой встречи до премьеры. Я знаю каждого ребёнка по имени и сама пишу родителям о том, что у него получается.</p>
       </div>
     </div>
   </div>
@@ -298,14 +399,14 @@
   </div>
 </section>
 
-<!-- ============ 6. ЦЕНА ============ -->
+<!-- ============ 9. ЦЕНА ============ -->
 <section class="section section--fir" data-section="price" id="price">
   <div class="container">
     <div class="price">
       <div class="price__intro">
         <p class="eyebrow"><b></b> Стоимость</p>
-        <h2>Первый набор: вдвое дешевле обычной цены</h2>
-        <p class="lead">Курс новый, а центр нет: «Перезагрузка» 9 лет учит школьников онлайн. Со второй группы цена станет обычной. Взамен просим об одном: честно рассказать после курса, что понравилось, а что нет.</p>
+        <h2>Цена первого набора</h2>
+        <p class="lead">Курс новый, а центр нет: «Перезагрузка» 9 лет учит школьников онлайн.</p>
         <div class="bubble-slot" data-bubble="price"></div>
         <div class="guarantee">
           <span class="guarantee__icon" aria-hidden="true">
@@ -317,21 +418,19 @@
       </div>
 
       <div class="price-card reveal">
-        <p class="price-card__price" data-price-wrap>
-          <span data-price-first>100 $</span>
-          <s class="old-price" data-price-regular>200 $</s>
-        </p>
-        <p class="price-card__rub" data-price-rub hidden></p>
-        <p class="price-card__per" id="perLesson" hidden></p>
+        <p class="price-card__price" data-price-wrap><span data-price-first>5000 ₽</span> <small>за весь курс</small></p>
+        <p class="price-card__next">Со второй группы курс будет стоить 8000 ₽. Взамен просим об одном: после курса честно рассказать, что понравилось и что нет.</p>
         <p class="price-card__deadline" id="deadlineLine" hidden></p>
 
         <ul class="ticks">
-          <li data-lessons-line>Живые занятия по 60 минут</li>
-          <li>Группа до 6 детей одного возраста, ведёт автор</li>
-          <li>Свой мультфильм</li>
-          <li>Две личные записки педагога</li>
+          <li>6 живых занятий по 60 минут</li>
+          <li>Группа до 6 детей по возрасту и навыкам</li>
+          <li>Все занятия ведёт автор курса</li>
+          <li>Свой мультфильм с именем ребёнка в титрах</li>
+          <li>Два личных письма от педагога родителю</li>
           <li>Премьера для семьи</li>
         </ul>
+        <p class="price-card__after">Оплата после того, как мы ответим на ваши вопросы и согласуем расписание.</p>
 
         <div class="seats" id="seats" hidden>
           <div class="seats__dots" id="seatsDots" aria-hidden="true"></div>
@@ -342,14 +441,51 @@
 
         <div class="pay" id="payButtons"></div>
         <a class="btn btn--primary btn--big" href="#signup" id="priceCta" data-goal="cta_price">Занять место в группе</a>
-        <p class="price-card__hint">Заявка не оплата. Сначала ответим на вопросы и расскажем про расписание.</p>
         <button class="share" type="button" data-share data-goal="share">Хочу посоветоваться: переслать папе или себе</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ЗАЯВКА И КОНТАКТЫ ============ -->
+<!-- ============ 10. ЧАСТЫЕ ВОПРОСЫ ============ -->
+<section class="section" data-section="faq" id="faq">
+  <div class="container container--narrow">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Вопросы</p>
+        <h2>Частые вопросы</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details name="faq" open>
+        <summary>Когда начинается курс?</summary>
+        <p>Курс стартует <span data-start-date>12 декабря</span>. Дни и время занятий согласуем с каждой группой отдельно, чтобы всем было удобно.</p>
+      </details>
+      <details name="faq">
+        <summary>Сколько длится курс?</summary>
+        <p>6 занятий по 60 минут. Последняя встреча: премьера фильмов для семей.</p>
+      </details>
+      <details name="faq">
+        <summary>Что нужно для занятий?</summary>
+        <p>Компьютер или планшет с интернетом. Больше ничего покупать и устанавливать заранее не нужно, перед первым занятием мы пришлём короткую инструкцию и поможем подготовиться.</p>
+      </details>
+      <details name="faq">
+        <summary>Ребёнок никогда не работал с нейросетями. Справится?</summary>
+        <p>Да. Курс рассчитан на детей без опыта, программировать не нужно. Первое занятие начинается с придумывания героя, а не с техники.</p>
+      </details>
+      <details name="faq">
+        <summary>А если ребёнку не понравится?</summary>
+        <p>Если первое занятие не понравится, вернём всю сумму.</p>
+      </details>
+      <details name="faq">
+        <summary>Как записаться и оплатить?</summary>
+        <p>Оставьте заявку. Лилия лично ответит вам, расскажет о курсе и согласует расписание. Оплата только после этого.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. ЗАЯВКА И КОНТАКТЫ ============ -->
 <section class="section section--tint" data-section="signup" id="signup">
   <div class="container container--narrow">
     <div class="sec-head">
@@ -374,7 +510,6 @@
         <a class="btn btn--ghost" id="tgLink" href="#" target="_blank" rel="noopener" data-goal="contact_telegram" hidden>Написать в Telegram</a>
         <a class="btn btn--ghost" id="maxLink" href="#" target="_blank" rel="noopener" data-goal="contact_max" hidden>Написать в Max</a>
       </div>
-      <p class="contacts__call">или позвонить: <a class="contacts__phone" id="phoneLink" href="#" hidden></a></p>
       <p class="contacts__or">или оставьте заявку, напишем вам сами</p>
     </div>
 
@@ -401,19 +536,8 @@
         </div>
       </fieldset>
 
-      <details class="more-q field--wide">
-        <summary>Выбрать удобное время, мессенджер или задать вопрос <em>(необязательно)</em></summary>
-      <fieldset class="fieldset more-q__set">
-        <legend>Когда вашей семье удобнее заниматься? <em>(можно несколько)</em></legend>
-        <div class="picks">
-          <label class="pick"><input type="checkbox" name="time" value="будни днём"><span>Будни днём</span></label>
-          <label class="pick"><input type="checkbox" name="time" value="будни вечером"><span>Будни вечером</span></label>
-          <label class="pick"><input type="checkbox" name="time" value="выходные"><span>Выходные</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="fieldset more-q__set">
-        <legend>Где вам удобнее получить ответ?</legend>
+      <fieldset class="fieldset field--wide">
+        <legend>Где удобнее получить ответ?</legend>
         <div class="picks">
           <label class="pick"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
           <label class="pick"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
@@ -422,15 +546,14 @@
         </div>
       </fieldset>
 
-        <label class="field">
-          <span class="visually-hidden">Ваш вопрос</span>
-          <textarea name="question" rows="3" maxlength="600" placeholder="Например: подойдёт ли курс, если ребёнку 8 лет?"></textarea>
-        </label>
-      </details>
+      <label class="field field--wide">
+        <span>Ваш вопрос <em>(необязательно)</em></span>
+        <textarea name="question" rows="3" maxlength="600"></textarea>
+      </label>
 
       <div class="form__submit field--wide">
         <button class="btn btn--primary btn--big" type="submit">Занять место</button>
-        <p class="form__hint">Платить сейчас не нужно. Достаточно имени и контакта.</p>
+        <p class="form__hint">Платить сейчас не нужно. Лилия лично ответит вам, расскажет о курсе и согласует расписание.</p>
       </div>
       <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       <p class="form__consent" id="consent"></p>

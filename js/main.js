@@ -11,7 +11,7 @@
    Пока файла видео нет, карточка показывает обложку, а если нет
    и обложки, заглушку «Скоро премьера». Пустые строки не показываются.
    ===================================================================== */
-// Ролики для двух бегущих лент «Такие работы сможет научиться создавать ваш ребёнок».
+// Ролики для двух бегущих лент «Такие сцены ваш ребёнок научится создавать сам».
 // short: короткие сцены (3-5 секунд), long: эпизоды (10-15 секунд).
 // Файлы лежат в папке video/clips. Нет файла: на его месте переливается пустая карточка.
 var CLIPS = {
@@ -174,57 +174,17 @@ var FILMS = [
     var firstName = name.split(' ')[0];
     $$('[data-author-first]').forEach(function (n) { if (firstName) n.textContent = firstName; });
 
-    var mono = $('#authorMono'), photo = $('#authorPhoto'), src = safeUrl(C.authorPhoto);
-    if (mono && firstName) mono.textContent = firstName.charAt(0).toUpperCase();
-    if (photo && src) {
-      photo.addEventListener('load', function () { show(photo, true); show(mono, false); });
-      // То же фото в строке «кто ведёт» на первом экране.
-      $$('[data-author-photo]').forEach(function (img) {
-        img.addEventListener('load', function () { show(img, true); show(img.parentNode.querySelector('[data-author-mono]'), false); });
-        img.src = src;
-      });
-      photo.src = src;
-    }
-    var note = clean(C.authorNote);
-    if (note) { $('#authorNote').textContent = note; show($('#authorNote'), true); }
-
-    $$('[data-author-mono]').forEach(function (n) { if (firstName) n.textContent = firstName.charAt(0).toUpperCase(); });
-    var center = safeUrl(C.centerLink);
-    if (/^https?:/i.test(center) && $('#centerLink')) { $('#centerLink').href = center; show($('#centerLine'), true); }
-
     var start = parseDate(C.startDate);
     $$('[data-start-date]').forEach(function (n) {
       if (start) n.textContent = dayMonth(start);
       else show(n.closest('[data-start-wrap]'), false);
     });
 
-    var first = clean(C.priceFirstGroup), regular = clean(C.priceRegular), rub = clean(C.priceRub);
-    var alt = rub ? 'или ' + rub : '';
-    // Если главная валюта рубли, крупно показываем рубли, а доллары строкой ниже.
-    if (rub && clean(C.mainCurrency).toLowerCase() === 'rub') {
-      alt = first ? 'или ' + first + ' при оплате зарубежной картой' : '';
-      first = rub;
-      regular = clean(C.priceRegularRub);
-    }
+    // Цена только в рублях, без зачёркнутой.
+    var first = clean(C.priceRub);
     PRICE = first;
-    $$('[data-price-first]').forEach(function (n) { n.textContent = first; });
-    $$('[data-price-regular]').forEach(function (n) { n.textContent = regular; show(n, !!regular && regular !== first); });
-    $$('[data-price-rub]').forEach(function (n) { n.textContent = alt; show(n, !!alt); });
-    $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены пока нет: место под неё не показываем
-
-    // Цена одного занятия: считается сама из цены первой группы.
-    var m = /^([^\d]*)([\d\s.,]+)(.*)$/.exec(first);
-    var per = $('#perLesson');
-    if (m && per && LESSONS) {
-      var num = parseFloat(m[2].replace(/\s/g, '').replace(',', '.'));
-      if (num > 0) {
-        var one = Math.round(num / LESSONS * 10) / 10;
-        var pre = m[1].trim(), unit = m[3].trim();
-        var oneText = one >= 1000 ? String(Math.round(one)).replace(/\B(?=(\d{3})+$)/g, ' ') : String(one).replace('.', ',');
-        per.textContent = 'это ' + (pre ? pre + ' ' : '') + oneText + (unit ? ' ' + unit : '') + ' за живое занятие в мини-группе';
-        show(per, true);
-      }
-    }
+    $$('[data-price-first]').forEach(function (n) { if (first) n.textContent = first; });
+    $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены нет: место под неё не показываем
 
     var deadline = parseDate(C.discountDeadline);
     var dl = $('#deadlineLine');
@@ -399,6 +359,41 @@ var FILMS = [
     });
   }
 
+  /* ---------- Фото и видео из папки assets ---------- */
+  // Показываются, только если файл лежит на месте. Нет файла: нет ни рамки, ни заглушки.
+  function fillMedia() {
+    function ready(node) {
+      show(node, true);
+      var box = node.closest('[data-media-box]');
+      if (box) show(box, true);
+      var flag = node.closest('[data-media-flag]');
+      if (flag) flag.classList.add(flag.getAttribute('data-media-flag'));
+    }
+    $$('img[data-src]').forEach(function (img) {
+      img.addEventListener('load', function () { ready(img); });
+      img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+      img.src = img.getAttribute('data-src');
+    });
+    if (!window.fetch) return;
+    var players = [];
+    $$('[data-video]').forEach(function (fig) {
+      var file = safeUrl(fig.getAttribute('data-video'));
+      if (!file) return;
+      fetch(file, { method: 'HEAD' }).then(function (r) {
+        if (!r.ok) return;
+        var video = doc.createElement('video');
+        video.controls = true;                       // без автозапуска: пуск нажимает зритель
+        video.preload = 'metadata';
+        video.setAttribute('playsinline', '');
+        video.src = file;
+        video.addEventListener('play', function () { players.forEach(function (v) { if (v !== video) v.pause(); }); });
+        players.push(video);
+        fig.insertBefore(video, fig.firstChild);
+        ready(fig);
+      }).catch(function () { /* файла пока нет */ });
+    });
+  }
+
   /* ---------- Контакты и реквизиты ---------- */
   var HELLO = 'Здравствуйте! Хочу узнать о курсе' + COURSE_Q + '.';
 
@@ -413,8 +408,6 @@ var FILMS = [
     var any = false;
 
     if (digits.length >= 10) {
-      var p = $('#phoneLink');
-      p.textContent = phone; p.href = 'tel:+' + digits; show(p, true); p.setAttribute('data-goal', 'contact_call');
       var wa = $('#waLink');
       wa.href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(HELLO); show(wa, true);
       any = true;
@@ -425,7 +418,6 @@ var FILMS = [
     var tg = telegramUrl(HELLO);
     if (tg) { $('#tgLink').href = tg; show($('#tgLink'), true); any = true; }
 
-    show($('.contacts__call'), digits.length >= 10);
     show($('#contacts'), any);
   }
 
@@ -561,11 +553,10 @@ var FILMS = [
         f.contact.focus(); return;
       }
 
-      var age = picked('age'), time = picked('time'), channel = picked('channel'), q = f.question.value.trim();
+      var age = picked('age'), channel = picked('channel'), q = f.question.value.trim();
       var lines = ['Заявка на курс' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
       if (channel) lines.push('Удобнее ответить: ' + channel);
       if (age) lines.push('Возраст ребёнка: ' + age);
-      if (time) lines.push('Удобное время: ' + time);
       if (q) lines.push('Вопрос: ' + q);
       var text = lines.join('\n');
       var links = messengerLinks(text);
@@ -574,7 +565,7 @@ var FILMS = [
       var endpoint = clean(C.leadEndpoint);
 
       if (/^https:\/\//i.test(endpoint)) {
-        var payload = { subject: 'Заявка: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
+        var payload = { subject: 'Заявка: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, question: q, message: text };
         if (clean(C.leadAccessKey)) payload.access_key = clean(C.leadAccessKey);
         btn.disabled = true;
         say('Отправляем…', false);
@@ -627,7 +618,7 @@ var FILMS = [
 
     $$('[data-bubble]').forEach(function (slot) {
       var v = videos[slot.getAttribute('data-bubble')] || {};
-      var file = safeUrl(v.file), poster = safeUrl(v.poster) || safeUrl(C.authorPhoto);
+      var file = safeUrl(v.file), poster = safeUrl(v.poster);
       if (!file) return;
       // Кружок появляется, только если файл видео действительно открывается.
       var probe = doc.createElement('video');
@@ -818,6 +809,7 @@ var FILMS = [
   fillReviews();
   fillReel();
   fillFilms();
+  fillMedia();
   fillContacts();
   fillLegal();
   fillUrgency();

@@ -319,3 +319,17 @@ h1 { text-shadow: 0 0 44px rgba(139, 92, 255, 0.55); }
   .reel__track { transform: none; }
   .holo__stage { transform: rotateX(-16deg) rotateY(28deg); }
 }
+
+/* ---------- Блоки по ТЗ: подарок, автор, мама и дочка ---------- */
+.gift tbody th, .gift td { background: rgba(15, 18, 56, 0.85); }
+.gift thead .gift__course { color: var(--cyan); text-shadow: 0 0 14px rgba(47, 230, 255, 0.7); }
+.gift td.gift__course { color: #fff; font-weight: 500; background: linear-gradient(140deg, rgba(47, 230, 255, 0.22), rgba(139, 92, 255, 0.3) 55%, rgba(255, 63, 192, 0.26)); box-shadow: inset 2px 0 0 var(--cyan); }
+.gift tbody th { color: #fff; }
+.pcard .pcard__accent, .author__last, .price-card__after { color: #fff; }
+.author__name { color: #fff; }
+.author__lines li { padding: 12px 14px 12px 40px; margin-bottom: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(150, 165, 255, 0.22); color: var(--ink); }
+.author__lines li::before { left: 14px; top: 12px; }
+.price-card__price small { -webkit-text-fill-color: var(--ink-soft); }
+@media (max-width: 799px) {
+  .gift td.gift__course { box-shadow: inset 0 2px 0 var(--cyan); }
+}

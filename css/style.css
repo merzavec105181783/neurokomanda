@@ -745,3 +745,73 @@ body.is-typing .snow { opacity: 0; }
 .path--short .step h3 { margin-bottom: 0; }
 @media (max-width: 599px) { .path--short .step { padding-right: 16px; } }
 @media (min-width: 900px) { .path--short .step h3 { font-size: 17px; } }
+
+/* ===== Блоки по ТЗ: мама и дочка, подарок, автор, мелочи ===== */
+.reel__note { margin: 18px 0 0; font-size: 15px; color: var(--ink-soft); }
+
+.story { display: grid; gap: 28px; }
+.story__text { max-width: 760px; }
+.story__text h2 { margin-bottom: 18px; }
+.story__text p:not(.eyebrow) { margin: 0 0 14px; color: var(--ink-soft); font-size: 17.5px; }
+.story__text .btn { margin-top: 10px; }
+.story__media { display: grid; gap: 16px; align-content: start; }
+.story__photo, .story__video video { display: block; width: 100%; height: auto; border: var(--line); border-radius: var(--radius); box-shadow: var(--shadow); background: #000; }
+.story__video { margin: 0; }
+.story__video figcaption { margin-top: 8px; font-size: 14.500px; line-height: 1.45; color: var(--ink-soft); }
+.story__video figcaption:empty { display: none; }
+
+.gift { width: 100%; margin-top: 30px; border-collapse: separate; border-spacing: 0; }
+.gift thead th { padding: 0 18px 12px; text-align: left; font-family: var(--display); font-size: 15px; font-weight: 700; }
+.gift tbody th, .gift td { padding: 18px; vertical-align: top; text-align: left; font-size: 16px; line-height: 1.5; background: var(--white); border-top: var(--line); }
+.gift tbody th { font-weight: 700; border-left: var(--line); }
+.gift td { color: var(--ink-soft); }
+.gift td:last-child { border-right: var(--line); }
+.gift tbody tr:last-child th, .gift tbody tr:last-child td { border-bottom: var(--line); }
+.gift tbody tr:first-child th { border-top-left-radius: var(--radius); }
+.gift tbody tr:first-child td:last-child { border-top-right-radius: var(--radius); }
+.gift tbody tr:last-child th { border-bottom-left-radius: var(--radius); }
+.gift tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius); }
+.gift thead .gift__course { color: var(--mandarin); }
+.gift td.gift__course { background: var(--sun); color: var(--ink); font-weight: 500; }
+.gift__cta { margin-top: 26px; }
+@media (max-width: 799px) {
+  /* На телефоне таблица превращается в карточки: по одной на подарок. */
+  .gift, .gift tbody, .gift tr, .gift tbody th, .gift td { display: block; }
+  .gift thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .gift tbody tr { margin-top: 16px; border: var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .gift tbody tr:first-child { margin-top: 0; }
+  .gift tbody th, .gift td, .gift td:last-child { border: 0; border-radius: 0 !important; padding: 14px 16px; }
+  .gift td { border-top: var(--line); }
+  .gift tbody th::before, .gift td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 12.500px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  .gift tbody th { font-size: 17px; }
+  .gift__cta .btn { width: 100%; }
+}
+@media (min-width: 800px) {
+  .gift th:first-child { width: 24%; }
+  .gift th:nth-child(2), .gift td:nth-child(2) { width: 32%; }
+}
+
+.pcard .pcard__accent { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+
+.author { margin-top: 30px; }
+.author:not(.has-pic) { grid-template-columns: 1fr; }
+.author__body { min-width: 0; }
+.author__name { font-size: 26px; }
+.author__role { margin: 8px 0 0; max-width: 620px; font-weight: 600; color: var(--ink-soft); }
+.author__cols { display: grid; gap: 22px; margin-top: 22px; }
+.author__text p { margin: 0 0 14px; font-size: 17.500px; }
+.author__text p:last-child { margin-bottom: 0; }
+.author__lines li { max-width: none; }
+.author__last { margin: 22px 0 0; max-width: 760px; font-size: 18px; font-weight: 600; }
+@media (min-width: 900px) {
+  .author__name { font-size: 32px; }
+  .author__cols { grid-template-columns: 1.500fr 1fr; gap: 44px; align-items: start; }
+  .story.has-media { grid-template-columns: 1.100fr 0.900fr; gap: 56px; align-items: start; }
+  .header__nav { gap: 20px; }
+}
+
+.price-card__price small { font-family: var(--sans); font-size: 0.300em; font-weight: 600; letter-spacing: 0; display: block; margin-top: 10px; }
+.price-card__next, .price-card__after { margin: 0; font-size: 15.500px; line-height: 1.45; color: var(--ink-soft); }
+.price-card__after { font-weight: 600; color: var(--ink); }
+
+.author.has-pic { align-items: start; }
