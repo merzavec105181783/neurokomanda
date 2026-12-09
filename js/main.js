@@ -125,35 +125,65 @@ var FILMS = [
     $$('[data-urgency]').forEach(function (n) { n.textContent = urgencyText(n.getAttribute('data-urgency')); });
   }
 
-  /* ---------- «Переслать папе или себе» ---------- */
-  function shareText() {
-    var start = parseDate(C.startDate);
+  /* ---------- «Переслать»: папе, себе или другому родителю ---------- */
+  function shareLink() {
     var url = clean(C.siteUrl);
-    if (!url) { try { if (window.self === window.top) url = location.href.split('#')[0]; } catch (e) { url = ''; } }
-    return 'Посмотри курс для ребёнка' + (COURSE ? ': «' + COURSE + '»' : '') + '. Дети 9-14 лет создают свои мультфильмы с помощью ИИ. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
+    if (!url) { try { if (window.self === window.top) url = location.href.split('#')[0].split('?')[0]; } catch (e) { url = ''; } }
+    return /^https?:\/\//i.test(url) ? url : '';
+  }
+  // kind: "family" — посоветоваться дома, иначе — позвать другого родителя.
+  function shareText(kind) {
+    var start = parseDate(C.startDate);
+    return 'Посмотри курс для детей 9-14 лет' + (COURSE ? ' «' + COURSE + '»' : '') + ': за 8 занятий ребёнок снимает свой мультфильм с помощью ИИ. Придумывает сам, нейросеть только рисует. Живые онлайн-занятия с педагогом, группа до 6 детей одного возраста.'
       + (start ? ' Старт ' + dayMonth(start) + '.' : '')
       + (PRICE ? ' Цена ' + PRICE + '.' : '')
-      + ' Если после первого занятия не понравится, деньги возвращают.'
-      + (url ? ' ' + url : '');
+      + ' Не понравится первое занятие, деньги возвращают.'
+      + (kind === 'family' ? '' : ' Может, наши пойдут вместе?');
   }
   function bindShare(btn) {
     btn.addEventListener('click', function () {
-      var text = shareText();
-      var note = btn.nextElementSibling;
-      if (!note || !note.classList.contains('share-note')) {
-        note = el('p', 'share-note'); note.setAttribute('role', 'status');
-        btn.parentNode.insertBefore(note, btn.nextSibling);
+      var kind = btn.getAttribute('data-share');
+      var text = shareText(kind), url = shareLink();
+      var full = text + (url ? ' ' + url : '');
+
+      // На телефоне открывается обычное окно «Поделиться»: Telegram, WhatsApp, Max и всё, что установлено.
+      if (navigator.share && url) {
+        navigator.share({ title: doc.title, text: text, url: url }).then(function () { track('share_done'); }, function () { /* закрыли окно */ });
+        return;
       }
+
+      var note = btn.nextElementSibling;
+      if (note && note.classList.contains('share-note')) { note.parentNode.removeChild(note); return; }   // второе нажатие сворачивает
+      note = el('div', 'share-note'); note.setAttribute('role', 'status');
+      btn.parentNode.insertBefore(note, btn.nextSibling);
+
+      if (url) {
+        var row = el('div', 'share-row');
+        [['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text)],
+         ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(full)]
+        ].forEach(function (l) {
+          var a = el('a', 'share-chip', l[0]); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener';
+          a.addEventListener('click', function () { track('share_done'); });
+          row.appendChild(a);
+        });
+        var copy = el('button', 'share-chip', 'Скопировать текст'); copy.type = 'button';
+        row.appendChild(copy);
+        note.appendChild(row);
+      }
+      var msg = el('p', 'share-msg'); note.appendChild(msg);
       function fallback() {
-        note.textContent = 'Выделите текст и скопируйте:';
-        var ta = el('textarea', 'share-text'); ta.readOnly = true; ta.rows = 5; ta.value = text;
+        msg.textContent = 'Выделите текст и скопируйте:';
+        var ta = el('textarea', 'share-text'); ta.readOnly = true; ta.rows = 5; ta.value = full;
         note.appendChild(ta); ta.focus(); ta.select();
       }
-      try {
-        navigator.clipboard.writeText(text).then(function () {
-          note.textContent = 'Текст о курсе скопирован. Вставьте его в чат с папой или в «Избранное».';
-        }, fallback);
-      } catch (e) { fallback(); }
+      function doCopy() {
+        try {
+          navigator.clipboard.writeText(full).then(function () {
+            msg.textContent = 'Текст о курсе скопирован. Вставьте его в любой чат.'; track('share_done');
+          }, fallback);
+        } catch (e) { fallback(); }
+      }
+      if (url) copy.addEventListener('click', doCopy); else doCopy();
     });
   }
 
@@ -185,6 +215,13 @@ var FILMS = [
     PRICE = first;
     $$('[data-price-first]').forEach(function (n) { if (first) n.textContent = first; });
     $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены нет: место под неё не показываем
+
+    // Цена одного занятия: считается сама из цены курса и числа занятий.
+    var total = parseInt(first.replace(/\D/g, ''), 10);
+    if (total > 0 && LESSONS > 0) $$('[data-per-lesson]').forEach(function (n) {
+      n.textContent = 'Это ' + Math.round(total / LESSONS) + ' ₽ за живое занятие в группе до 6 детей.';
+      show(n, true);
+    });
 
     var deadline = parseDate(C.discountDeadline);
     if (deadline) $$('[data-deadline-date]').forEach(function (n) { n.textContent = dayMonth(deadline); });
@@ -267,6 +304,7 @@ var FILMS = [
         var v = doc.createElement('video');
         v.muted = true; v.loop = true; v.preload = 'none';
         v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
+        v.poster = 'img/clips/' + name + '.jpg';         // кадр виден сразу, пока ролик грузится
         v.src = 'video/clips/' + name + '.mp4';
         v.addEventListener('playing', function () { card.classList.add('is-ready'); });
         card.appendChild(v);
@@ -524,8 +562,9 @@ var FILMS = [
         pays.forEach(function (p) { var c = p.cloneNode(true); c.className = 'btn btn--ghost'; pbox.appendChild(c); });
         done.appendChild(pbox);
       }
-      var share = el('button', 'share', 'Переслать описание курса папе или себе');
-      share.type = 'button'; bindShare(share);
+      done.appendChild(el('p', 'done__label', 'Вдвоём с другом интереснее: позовите в группу ещё одного ребёнка.'));
+      var share = el('button', 'share share--pill', 'Переслать курс другому родителю');
+      share.type = 'button'; share.setAttribute('data-share', 'friend'); share.setAttribute('data-goal', 'share_done_screen'); bindShare(share);
       done.appendChild(share);
 
       show(form, false); show(done, true);
@@ -549,10 +588,11 @@ var FILMS = [
         f.contact.focus(); return;
       }
 
-      var age = picked('age'), channel = picked('channel'), q = f.question.value.trim();
+      var age = picked('age'), channel = picked('channel'), time = picked('time'), q = f.question.value.trim();
       var lines = ['Заявка на курс' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
       if (channel) lines.push('Удобнее ответить: ' + channel);
       if (age) lines.push('Возраст ребёнка: ' + age);
+      if (time) lines.push('Удобное время: ' + time);
       if (q) lines.push('Вопрос: ' + q);
       var text = lines.join('\n');
       var links = messengerLinks(text);
@@ -561,7 +601,7 @@ var FILMS = [
       var endpoint = clean(C.leadEndpoint);
 
       if (/^https:\/\//i.test(endpoint)) {
-        var payload = { subject: 'Заявка: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, question: q, message: text };
+        var payload = { subject: 'Заявка: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
         if (clean(C.leadAccessKey)) payload.access_key = clean(C.leadAccessKey);
         btn.disabled = true;
         say('Отправляем…', false);
@@ -854,6 +894,20 @@ var FILMS = [
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  /* ---------- Премьера: имя ребёнка в титрах ---------- */
+  function initCredits() {
+    var input = $('#creditName'), box = $('#credits');
+    if (!input || !box) return;
+    var names = $$('[data-credit-name]'), base = names.length ? names[0].textContent : '';
+    var tracked = false;
+    input.addEventListener('input', function () {
+      var v = input.value.replace(/\s+/g, ' ').trim();
+      names.forEach(function (n) { n.textContent = v || base; });
+      box.classList.toggle('is-typed', !!v);          // пока имя вписано, титры стоят на месте и не уезжают
+      if (v && !tracked) { tracked = true; track('credits_name'); }
+    });
+  }
+
   /* ---------- Прокрутка: прогресс, шапка, появление блоков, кнопка ---------- */
   function initScroll() {
     var bar = $('#progressBar'), header = $('#header');
@@ -931,6 +985,7 @@ var FILMS = [
   initCube();
   initSwap();
   initAutoVideos();
+  initCredits();
   initScroll();
   initCalmForm();
 })();
