@@ -107,7 +107,9 @@ var FILMS = [
     if (start) {
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var days = Math.round((start - today) / 86400000);
-      if (days > 1) parts.push('Старт ' + dayMonth(start) + ', через ' + days + ' ' + plural(days, 'день', 'дня', 'дней'));
+      var lastStart = parseDate(C.startLastDate);
+      if (lastStart && lastStart > start) { if (today <= lastStart) parts.push('Группы стартуют с ' + dayMonth(start) + ' по ' + dayMonth(lastStart)); }
+      else if (days > 1) parts.push('Старт ' + dayMonth(start) + ', через ' + days + ' ' + plural(days, 'день', 'дня', 'дней'));
       else if (days === 1) parts.push('Старт уже завтра, ' + dayMonth(start));
       else if (days === 0) parts.push('Старт сегодня');
     }
@@ -120,6 +122,15 @@ var FILMS = [
     }
     var text = parts.join(' · ');
     return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+  /* ---------- Последний день старта групп и срок бесплатных уроков ---------- */
+  function fillExtraDates() {
+    var last = parseDate(C.startLastDate), free = parseDate(C.freeLessonDeadline);
+    $$('[data-start-end]').forEach(function (n) {
+      if (last) n.textContent = dayMonth(last);
+      else show(n.closest('[data-start-end-wrap]'), false);
+    });
+    if (free) $$('[data-free-date]').forEach(function (n) { n.textContent = dayMonth(free); });
   }
   function fillUrgency() {
     $$('[data-urgency]').forEach(function (n) { n.textContent = urgencyText(n.getAttribute('data-urgency')); });
@@ -589,7 +600,7 @@ var FILMS = [
       }
 
       var age = picked('age'), channel = picked('channel'), time = picked('time'), q = f.question.value.trim();
-      var lines = ['Заявка на курс' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
+      var lines = ['Заявка на бесплатный урок, курс' + COURSE_Q, 'Имя родителя: ' + name, 'Контакт: ' + contact];
       if (channel) lines.push('Удобнее ответить: ' + channel);
       if (age) lines.push('Возраст ребёнка: ' + age);
       if (time) lines.push('Удобное время: ' + time);
@@ -601,7 +612,7 @@ var FILMS = [
       var endpoint = clean(C.leadEndpoint);
 
       if (/^https:\/\//i.test(endpoint)) {
-        var payload = { subject: 'Заявка: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
+        var payload = { subject: 'Заявка на бесплатный урок: курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, time: time, question: q, message: text };
         if (clean(C.leadAccessKey)) payload.access_key = clean(C.leadAccessKey);
         btn.disabled = true;
         say('Отправляем…', false);
@@ -978,6 +989,7 @@ var FILMS = [
   fillContacts();
   fillLegal();
   fillUrgency();
+  fillExtraDates();
   $$('[data-share]').forEach(bindShare);
   initForm();
   initVideo();

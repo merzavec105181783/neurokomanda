@@ -1062,3 +1062,49 @@ html .holo .holo__ring::before { display: none; }
 .plan .lesson:nth-child(4n + 2) { transition-delay: 0.14s; }
 .plan .lesson:nth-child(4n + 3) { transition-delay: 0.28s; }
 .plan .lesson:nth-child(4n + 4) { transition-delay: 0.42s; }
+
+
+/* ===== Бесплатный урок ===== */
+.section.free { padding-top: 26px; padding-bottom: 26px; }
+.free__card { position: relative; display: grid; gap: 0; overflow: hidden; border-radius: 28px; color: #fff; background: linear-gradient(135deg, #0284c7, #4f46e5 50%, #ec4899); box-shadow: 0 30px 70px -28px rgba(79, 70, 229, 0.85); }
+.free__card::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: -50%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); transform: skewX(-18deg); animation: fear-shine 6s ease-in-out infinite; pointer-events: none; }
+.free__body { position: relative; padding: 26px 22px 28px; }
+.free__tag { display: inline-block; margin: 0 0 14px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4f46e5; background: #fff; }
+.free__card h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.12; color: #fff; background: none; -webkit-text-fill-color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 60, 0.3); }
+.free__text { margin: 0 0 22px; font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.94); }
+html .free__card .btn { color: #23163f; background: #ffd23f; border-color: transparent; box-shadow: 0 14px 30px -10px rgba(0, 0, 40, 0.6); white-space: normal; text-align: center; }
+html .free__card .btn:hover { background: #ffe27a; }
+.free__note { margin: 12px 0 0; font-size: 14.5px; color: rgba(255, 255, 255, 0.9); }
+.free__media { position: relative; min-height: 200px; }
+.free__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 859px) { .free__body .btn { width: 100%; } }
+@media (min-width: 860px) {
+  .section.free { padding-top: 36px; padding-bottom: 36px; }
+  .free__card { grid-template-columns: 1.25fr 0.75fr; }
+  .free__body { padding: 44px 44px 46px; }
+  .free__card h2 { font-size: 38px; }
+  .free__text { font-size: 18px; max-width: 640px; }
+  .free__media { min-height: 0; }
+}
+.hero__cta .btn--primary { white-space: normal; text-align: center; }
+.price__when { margin: 14px 0 0; font-size: 16.5px; font-weight: 700; }
+
+/* ===== Честно: кто что делает ===== */
+.honest { margin-top: 34px; padding: 24px 20px; border-radius: 24px; background: #fff; color: #0f2240; border: 2px solid rgba(79, 70, 229, 0.25); box-shadow: 0 24px 50px -30px rgba(30, 60, 140, 0.6); }
+.honest__tag { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: #4f46e5; }
+.honest h3 { margin: 0 0 12px; font-size: 23px; line-height: 1.15; color: inherit; }
+.honest__lead { margin: 0; font-size: 16.5px; line-height: 1.5; color: #46597a; }
+.honest__cols { display: grid; gap: 14px; margin-top: 20px; }
+.honest__col { padding: 18px; border-radius: 18px; background: #eef4ff; }
+.honest__col--kid { background: linear-gradient(140deg, rgba(2, 132, 199, 0.14), rgba(236, 72, 153, 0.14)); }
+.honest__col h4 { margin: 0 0 10px; font-family: var(--display); font-size: 17px; color: #0f2240; }
+.honest__col .ticks { margin: 0; }
+.honest__col .ticks li { color: #0f2240; }
+.honest__goal { margin: 20px 0 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #0f2240; }
+@media (min-width: 860px) {
+  .honest { padding: 38px 40px; margin-top: 46px; }
+  .honest h3 { font-size: 32px; }
+  .honest__lead { font-size: 18px; max-width: 820px; }
+  .honest__cols { grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+  .honest__goal { font-size: 19px; max-width: 860px; }
+}
