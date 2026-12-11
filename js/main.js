@@ -919,6 +919,37 @@ var FILMS = [
     });
   }
 
+  /* ---------- Бесплатный урок: ролики сменяют друг друга ---------- */
+  function initFreeReels() {
+    $$('.free__media[data-clips]').forEach(function (box) {
+      var names = box.getAttribute('data-clips').split(/\s+/).filter(Boolean);
+      var layers = [].slice.call(box.querySelectorAll('video'));
+      if (!names.length || layers.length < 2) return;
+      layers[0].classList.add('is-on');
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      var i = 0, cur = 0, seen = false, started = false;
+      function src(k) { return 'video/hd/' + names[k % names.length] + '.mp4'; }
+      function load(v, k) { v.muted = true; v.poster = 'img/hd/' + names[k % names.length] + '.jpg'; v.src = src(k); v.load(); }
+      function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      function next() {
+        var a = layers[cur], b = layers[1 - cur];
+        i = (i + 1) % names.length;
+        play(b);
+        b.classList.add('is-on'); a.classList.remove('is-on');
+        cur = 1 - cur;
+        setTimeout(function () { a.pause(); load(a, i + 1); }, 900);   // следующий ролик грузится заранее
+      }
+      layers.forEach(function (v) { v.addEventListener('ended', function () { if (v === layers[cur] && seen) next(); }); });
+      new IntersectionObserver(function (en) {
+        seen = en[0].isIntersecting;
+        if (seen) {
+          if (!started) { started = true; load(layers[0], 0); load(layers[1], 1); }
+          play(layers[cur]);
+        } else layers.forEach(function (v) { v.pause(); });
+      }, { rootMargin: '150px' }).observe(box);
+    });
+  }
+
   /* ---------- Прокрутка: прогресс, шапка, появление блоков, кнопка ---------- */
   function initScroll() {
     var bar = $('#progressBar'), header = $('#header');
@@ -997,6 +1028,7 @@ var FILMS = [
   initCube();
   initSwap();
   initAutoVideos();
+  initFreeReels();
   initCredits();
   initScroll();
   initCalmForm();

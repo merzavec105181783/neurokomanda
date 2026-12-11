@@ -1108,3 +1108,22 @@ html .free__card .btn:hover { background: #ffe27a; }
   .honest__cols { grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
   .honest__goal { font-size: 19px; max-width: 860px; }
 }
+
+
+/* ===== Бесплатный урок: смена роликов ===== */
+.free__media video { opacity: 0; transition: opacity 0.8s ease; }
+.free__media video.is-on { opacity: 1; }
+
+/* ===== Телефон ===== */
+@media (max-width: 859px) {
+  .section.free[data-section="free1"] { display: none; }
+  .free__media { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 899px) {
+  .hero .holo { height: 340px; margin: 6px auto 0; }
+  .hero .holo__cube { --s: 168px; }
+  .hero .holo__cube i { border-radius: 20px; }
+  .hero .holo__glow { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+  html .hero .holo .holo__ring { width: 300px; height: 300px; margin: -150px 0 0 -150px; --r: 150px; }
+  html .hero .holo .holo__ring--b { width: 340px; height: 340px; margin: -170px 0 0 -170px; --r: 170px; }
+}
